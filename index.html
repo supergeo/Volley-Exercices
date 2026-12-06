@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiches d’exercices volley</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#12202b;--mut:#5d6b78;--bd:#cfd7de;--ac:#0b6b5c;--court:#f2bd73;--out:#d9e4ec;--ln:#fff;--net:#1c2a35;--ar:#12202b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--tx:#e9eff3;--mut:#9aa9b5;--bd:#2c3a46;--ac:#3fc1a8;--court:#3a5266;--out:#1a2631;--ln:#cfe0ec;--net:#e9eff3;--ar:#ffd27a}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--tx:#e9eff3;--mut:#9aa9b5;--bd:#2c3a46;--ac:#3fc1a8;--court:#3a5266;--out:#1a2631;--ln:#cfe0ec;--net:#e9eff3;--ar:#ffd27a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px 12px 40px;display:grid;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:grid;gap:10px}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;min-height:44px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}
+button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.bad{color:#c0392b;border-color:#c0392b}
+:root[data-theme="dark"] button.on,:root[data-theme="dark"] button.pri{color:#06201b}
+@media(prefers-color-scheme:dark){:root[data-theme="dark"] button.on,:root[data-theme="dark"] button.pri{color:#06201b}}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1 1 auto}
+textarea{width:100%;resize:vertical;min-height:70px}
+input.w{width:100%}
+svg{width:100%;height:auto;display:block;touch-action:none;border-radius:10px;user-select:none;-webkit-user-select:none}
+.mut{color:var(--mut)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#sel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px}
+#sel input{width:80px}
+label{font-weight:600;display:grid;gap:4px}
+p{margin:0}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:9}
+#ov[hidden]{display:none}
+#fs{position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}
+#fs[hidden]{display:none}
+.fbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#fmodes{flex:1}
+#fsv{flex:1;min-height:0;display:flex}
+#fsv svg{flex:1 1 0;min-width:0;height:100%}
+#tray{flex-wrap:nowrap;overflow-x:auto;align-items:center}
+#tray>*{flex:0 0 auto}
+#fs{display:block;padding:0;overflow:hidden}
+#fsv{position:absolute;inset:0}
+.fl{position:absolute;z-index:2;display:flex;gap:4px;align-items:center;padding:3px;border:1px solid var(--bd);border-radius:10px;background:var(--card);opacity:.92}
+.fl button,.fl select,.fl input{min-height:30px;min-width:30px;padding:2px 8px;font-size:12px;border-radius:8px}
+#ftl{top:6px;left:6px}
+#ftr{top:6px;right:6px}
+#frail{left:6px;top:50%;transform:translateY(-50%);flex-direction:column}
+#frail button{padding:3px;display:grid;place-items:center}
+#frail svg{width:18px;height:18px}
+#fbot{position:absolute;bottom:6px;left:52px;right:52px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}
+#fbot>*{position:static;pointer-events:auto;max-width:100%}
+#fsel:not(:has(b)){display:none}
+#fsel #sel{min-height:0;gap:4px}
+#fsel input{width:56px}
+.chip{border-radius:50%;padding:0!important;width:30px;color:#fff;border:0}
+#ssl,#lib{display:grid;gap:6px}
+#thumbs>*{flex:0 0 auto}
+#park{display:none}
+[hidden]{display:none!important}
+#ed{display:grid;gap:12px}
+.grp{border-left:4px solid var(--gc);padding-left:8px;display:grid;gap:8px}
+.gh{font-weight:700;color:var(--mut)}
+.blk{border:1px solid var(--bd);border-radius:12px;padding:8px;display:grid;gap:8px;background:var(--card)}
+.blk.open{border:2px solid var(--ac)}
+.bh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:12px;color:var(--mut)}
+.bb{display:flex;gap:10px;align-items:flex-start}
+.bt{width:42%;max-width:220px;border-radius:8px;border:1px solid var(--bd)}
+.bi{flex:1;min-width:0}
+.bi p{margin:0 0 4px}
+.idwrap{text-align:center}
+.idimg{position:relative;display:inline-block;max-width:100%;line-height:0}
+.idimg img{display:block;max-width:100%;max-height:50vh;width:auto;height:auto;border-radius:10px}
+.idimg svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.idp{display:grid;gap:8px}
+.th{position:relative}
+.th img{height:64px;border-radius:8px;border:1px solid var(--bd);display:block}
+.th button{position:absolute;top:-6px;right:-6px;min-height:24px;min-width:24px;padding:0;border-radius:50%;font-size:12px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.ck input{min-height:0;width:22px;height:22px;flex:none}
+.exr{display:flex;gap:6px;align-items:center}
+.exr .exo{flex:1;text-align:left}
+.exr.cur .exo{border:2px solid var(--ac)}
+.lk{display:flex;gap:4px;align-items:center;font-weight:400}
+.lk input{min-height:0;width:22px;height:22px;padding:0}
+@media (orientation:portrait) and (pointer:coarse){#fs:not([hidden]){inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}}
+.dlg{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:grid;gap:12px;width:100%;max-width:560px;max-height:90%;overflow:auto}
+#home{display:grid;gap:12px}
+.pager{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:6px 0;background:var(--bg)}
+#plab{flex:1;text-align:center;font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:20;max-width:90%;text-align:center}
+#pgbody{display:grid;gap:12px}
+.vp h2{font-size:18px;margin:0}
+.vp .vimg{width:100%;border-radius:10px;border:1px solid var(--bd)}
+#ed[data-t="s"] .fc{display:none}
+#ed[data-t="f"] .sg{display:none}
+#edtabs button{flex:1}
+#ov{padding:0;align-items:stretch}
+.dlg{max-width:none;max-height:none;height:100%;border:0;border-radius:0;overflow:auto;align-content:start;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.dlg textarea{min-height:26vh}
+.dlg.id{display:flex;flex-direction:column;gap:8px}
+.idtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.idv{position:relative;flex:1 1 0;min-height:150px;border-radius:10px;overflow:hidden;background:#000}
+.idv>svg{width:100%;height:100%;display:block;border-radius:0;touch-action:none}
+.idv>svg.idm{position:absolute;top:6px;right:6px;width:30%;max-width:130px;height:auto;border:2px solid #fff;border-radius:6px;background:#000}
+.idp{display:grid;gap:8px}
+.idp .q{margin:0;font-size:18px}
+.bigb{min-height:36px;font-size:14px;justify-self:start}
+.dlg.big{display:flex;flex-direction:column}
+.dlg.big textarea{flex:1;font-size:18px;line-height:1.5;min-height:0}
+#ld{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.ldb{background:var(--card);color:var(--tx);border-radius:16px;padding:22px 26px;display:grid;gap:12px;justify-items:center;text-align:center;max-width:80vw;font-size:17px;font-weight:600}
+.spin{width:44px;height:44px;border:5px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stp{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.stp span{flex:1}.stp b{min-width:30px;text-align:center;font-size:20px}.stp button{min-width:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.adv h3{margin:12px 0 2px;font-size:15px;color:var(--mut)}
+.adv p,.adv li{font-size:17px;line-height:1.45;margin:2px 0}
+.adv ul{margin:0;padding-left:20px}
+.banner{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--ac);border-radius:12px;background:var(--card)}
+#sh{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.shg{display:grid;gap:14px;max-width:1100px;margin:0 auto}
+.shh h1{font-size:26px;margin:10px 0 0}
+.sht h2{font-size:15px;margin:14px 0 2px;color:var(--mut)}
+.sht p{font-size:18px;line-height:1.5;margin:0}
+@media (orientation:landscape) and (min-width:700px){.shg{grid-template-columns:1.5fr 1fr;align-items:start}.shg .shh{grid-column:1/-1}}
+#ed #sv{pointer-events:none}
+#ed #modes,#ed #un,#ed #re,#ed #sel,#ed .sg:has(#pal){display:none}
+#ov:fullscreen{background:var(--bg)}
+.idside{display:contents}
+@media (orientation:landscape),(orientation:portrait) and (pointer:coarse){
+.dlg.id{position:relative}
+#idedit{position:absolute;inset:0;z-index:6;background:var(--bg);overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+#idedit .chips{display:flex;flex-wrap:wrap;gap:8px}
+#idedit .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#ov.idfs .dlg.id #idedit button{min-height:52px;font-size:16px;padding:6px 10px}
+#ov.idfs .dlg.id #idedit input,#ov.idfs .dlg.id #idedit select{min-height:46px;font-size:16px}
+#ov.idfs .dlg.id{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;row-gap:4px;overflow:hidden;padding:6px 8px}
+#ov.idfs .dlg.id .idtop,#ov.idfs .dlg.id>#idn{grid-column:2}
+#ov.idfs .dlg.id .idv{grid-column:1;grid-row:1/-1;min-height:0;height:100%}
+#ov.idfs .dlg.id .idside{grid-column:2;display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
+#ov.idfs .dlg.id .idside .bot{position:sticky;bottom:0;background:var(--bg);padding-top:4px}
+#ov.idfs .dlg.id button{min-height:34px;font-size:13px;padding:4px 8px}
+#ov.idfs .dlg.id select,#ov.idfs .dlg.id input{min-height:34px;font-size:13px}
+#ov.idfs .dlg.id textarea{min-height:90px;font-size:14px}
+#ov.idfs .idp .q{font-size:14px}
+#ov.idfs .dlg.id .idtop b{font-size:14px}
+#ov.idfs .dlg.id label{font-size:12px}
+}
+@media (orientation:portrait) and (pointer:coarse){#ov.idfs:not([hidden]){inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}}
+@media (orientation:landscape) and (min-width:640px){.dlg.id{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr auto;column-gap:12px}.dlg.id .idtop,.dlg.id>.row,.dlg.id>.mut{grid-column:2}.dlg.id .idv{grid-column:1;grid-row:1/-1;min-height:0;height:100%}.dlg.id .idp{grid-column:2;align-content:start}}
+#fs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tl tl tr" "rail sv sv" "bot bot bot";gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#fs>.fl{position:static}
+#ftl{grid-area:tl;min-width:0}
+#ftr{grid-area:tr}
+#frail{grid-area:rail;transform:none;align-self:start}
+#fsv{grid-area:sv;position:relative;inset:auto;min-width:0;min-height:0}
+#fbot{grid-area:bot;position:static;left:auto;right:auto;pointer-events:auto;align-items:center;justify-content:center}
+html,body{font-size:17px;line-height:1.5}
+:root{--mut:#475569}
+:root[data-theme="dark"]{--mut:#b4c2cd}
+main{gap:14px;padding:14px 14px 48px}
+.card{padding:14px;gap:12px;border-radius:14px}
+h1{font-size:22px}
+button{min-height:46px}
+.mut{font-size:15px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (orientation:landscape),(orientation:portrait) and (pointer:coarse){
+#ov.idfs .dlg.id #idedit{grid-template-columns:minmax(0,1fr) 200px;gap:6px 10px;padding:8px 10px;align-content:start;overflow:auto}
+#idedit>b{grid-column:1/-1;font-size:15px}
+#idedit .chips{grid-column:1;gap:6px}
+#idedit .tiles{grid-column:1;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+#idedit .side{grid-column:2;grid-row:2/4;display:grid;gap:6px;align-content:start}
+#idedit .side .row{flex-direction:column;gap:6px}
+#idedit label{font-size:12px;gap:2px}
+#ov.idfs .dlg.id #idedit button{min-height:40px;font-size:14px;padding:4px 8px}
+#ov.idfs .dlg.id #idedit input,#ov.idfs .dlg.id #idedit select{min-height:40px;font-size:15px}
+}
+html,body{height:100%;overflow:hidden}
+main{max-width:1100px;height:100dvh;padding:6px 12px;gap:8px;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none}
+header h1{font-size:18px}
+#th{min-height:36px;padding:4px 10px;font-size:14px}
+button{min-height:42px}
+.card{padding:10px;gap:8px}
+#home,#sess{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#home>.card:first-of-type{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.hl{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.hl textarea{flex:1;min-height:50px;resize:none}
+.hl .bigb{min-height:34px}
+.hr{flex:none;display:grid;gap:6px}
+.hr .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hr .row#thumbs{display:flex}
+#thumbs:empty{display:none}
+#thumbs .th img{height:52px;width:auto}
+#aimsg{font-size:13px;line-height:1.35;max-height:4.1em;overflow:hidden}
+#libsec{flex:none;max-height:30%;overflow:auto}
+.pager{position:static;flex:none;padding:0}
+.pager button{min-height:38px}
+#pgwrap{flex:1;min-height:0;display:flex;flex-direction:column}
+#pgbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#ed{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#ed>.card{flex:none}
+#edtabs button{min-height:38px}
+#ed[data-t="s"]>section:nth-of-type(1){flex:1;min-height:0;display:flex;flex-direction:column}
+#ed #sv{flex:1 1 0;min-height:0;width:100%;height:0}
+#ed>section{min-height:0;overflow:hidden}
+.sg .row button{min-height:38px}
+#ed[data-t="f"] .fc{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.fc label{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);gap:2px 6px;min-height:0;font-size:14px}
+.fc label:has(textarea){flex:1}
+.fc label>input{grid-column:1/-1}
+.fc label>textarea{grid-column:1/-1;grid-row:2;min-height:36px;height:100%;resize:none}
+.fc .bigb{grid-column:2;grid-row:1;min-height:28px;padding:0 8px;font-size:12px}
+#info{flex:none;font-size:13px}
+#ed>section:last-of-type .row button{min-height:38px;font-size:14px;padding:4px 10px}
+.vp{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.vp h2{font-size:16px}
+.vp .vimg{flex:1;min-height:0;width:100%;object-fit:contain;border:none}
+.vtx{flex:none;display:grid;gap:2px;font-size:14px}
+.vtx>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.vp .row button{min-height:38px;font-size:14px;padding:4px 10px}
+#ovw{flex:1;min-height:0;display:flex;flex-direction:column}
+#ssl{flex:1;min-height:0;overflow:auto}
+#sh{overflow:hidden;display:flex;flex-direction:column}
+.shg{flex:1;min-height:0;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;margin:0 auto}
+.shg>div:nth-child(2){min-height:0;display:flex}
+.shg .vimg{width:100%;height:100%;object-fit:contain;border:none!important}
+.shh h1{font-size:20px;margin:4px 0 0}
+.sht{max-height:42%;overflow:auto;min-height:0}
+.sht p{font-size:16px;line-height:1.4}.sht h2{margin:6px 0 0;font-size:13px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.sgrid .stp{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:2px 6px;align-items:center}
+.sgrid .stp span{grid-column:1/-1;font-size:13px}
+.sgrid .stp button{min-width:40px;min-height:38px}
+@media (orientation:landscape) and (max-height:560px){
+header h1{display:none}
+header{justify-content:flex-end;min-height:0}
+#th{min-height:30px;padding:2px 8px;font-size:13px}
+#home>.card:first-of-type{flex-direction:row;gap:12px}
+.hl{flex:1}
+.hr{width:270px;overflow:hidden}
+#ed{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 10px}
+#edtabs{grid-column:2;grid-row:1}
+#ed>section:nth-of-type(1){grid-column:1;grid-row:1/-1}
+#ed>section:last-of-type{grid-column:2;grid-row:3}
+#ed>section:last-of-type .row{flex-direction:column;gap:6px}
+#ed[data-t="f"] .fc{grid-column:1;grid-row:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:6px 10px}
+#ed[data-t="f"] .fc label:nth-child(1){grid-column:1/-1}
+.vp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px}
+.vp h2{grid-column:1/-1}
+.vp .vimg{grid-column:1;grid-row:2/4;height:100%}
+.vp .vtx{grid-column:2;grid-row:2;overflow:hidden}
+.vp .row{grid-column:2;grid-row:3}
+.shg{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.shg .shh{grid-column:1/-1}
+.sht{max-height:none}
+}
+#ov .dlg:has(.sgrid){padding:10px;gap:6px}
+#ov .dlg:has(.sgrid) .row:last-child{position:sticky;bottom:0;background:var(--card,#fff);padding-top:6px}
+@media (max-height:420px){#ed>section:last-of-type{overflow:auto}#ed>section:last-of-type #info{display:none}}
+#ed[data-t="f"] .fc{overflow:auto}
+.fc label:has(textarea){min-height:96px}
+.shg.pv{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
+.fc .bigb{display:none}
+.fc label{grid-template-columns:1fr;grid-template-rows:auto auto}
+.fc label:has(textarea){flex:none;min-height:0}
+.fc label>textarea{grid-column:1;grid-row:2;height:auto;min-height:44px;overflow:hidden}
+#ed[data-t="f"]{overflow-y:auto}
+#ed[data-t="f"] .fc{flex:none;overflow:visible;display:flex;flex-direction:column;gap:8px}
+.vtx>p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.vtx{flex:none;font-size:15px}
+#pgbody{overflow-y:auto}
+.vp{flex:none;overflow:visible}
+.vp .vimg{flex:none;height:auto;max-height:55dvh;cursor:zoom-in}
+.sht{max-height:none;overflow:visible}
+@media (orientation:landscape) and (max-height:560px){
+#ed[data-t="f"] .fc{display:flex;flex-direction:column;grid-column:1;grid-row:1/-1;overflow:auto}
+#ed[data-t="f"] .fc label:nth-child(1){grid-column:auto}
+.vp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto auto}
+.vp .vimg{grid-column:1;grid-row:2/4;max-height:75dvh}
+.vp .vtx{grid-column:2;grid-row:2;overflow:visible}
+}
+.fc .bigb{display:inline-flex;align-items:center;justify-content:center}
+.fc label{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+.fc label>textarea{grid-column:1/-1;grid-row:2;background:var(--bg);overflow-wrap:anywhere;white-space:pre-wrap}
+.vp h2,.fc textarea{overflow-wrap:anywhere}
+.vp h2{white-space:normal}
+.dlg.cf{display:flex;flex-direction:column;gap:8px;max-height:96%;overflow:hidden;padding:12px}
+.dlg.cf .cfb{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.dlg.cf .chips{display:flex;flex-wrap:wrap;gap:6px}
+.dlg.cf .chips button{min-height:38px;padding:4px 12px;font-size:15px}
+.dlg.cf .stp.one{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center}
+.dlg.cf .stp.one span{grid-column:1/-1}
+.dlg.cf .row{flex:none}
+.dlg.cf .row button{flex:1}
+@media (orientation:landscape) and (max-height:560px){.dlg.cf .sgrid{grid-template-columns:1fr 1fr 1fr}}
+#aib{min-height:36px;padding:4px 10px;font-size:14px}
+header{gap:6px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<main>
+<header><h1>Fiche d’exercice volley</h1><button id="aib" type="button" class="sm">IA : Claude</button><button id="th" aria-label="Changer de thème">Clair / sombre</button></header>
+
+<div id="home">
+<div class="banner" id="bnr" hidden><span id="bnrt"></span><button class="pri" id="backses">Retour à la séance</button></div>
+<section class="card">
+<div class="hl">
+<label for="txt">Décrire l’exercice ou la séance</label>
+<textarea id="txt" placeholder="Ex. : Trois réceptionneurs en fond de terrain. Un passeur en position 2. Deux attaquants en position 4. Le coach sert depuis l’extérieur du terrain."></textarea>
+<button type="button" class="bigb" data-big="txt" data-t="Décrire l’exercice ou la séance">Écrire en plein écran</button>
+</div>
+<div class="hr">
+<div class="row"><button id="cam">Prendre une photo</button><button id="gal">Choisir une image</button></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fgal" accept="image/*" multiple hidden>
+<div class="row" id="thumbs"></div>
+<div class="row"><button class="pri" id="gen">Générer le schéma</button><button id="crit">Générer par critères</button><button id="manual">Créer à la main</button><button id="ex">Charger l’exemple</button></div>
+<p class="mut" id="aimsg" aria-live="polite">Écrivez, dictez, ou ajoutez la photo d’un schéma ou d’un texte manuscrit. Vous vérifierez ensuite chaque élément reconnu directement sur la photo. Plusieurs exercices dans un même texte ou une même photo créent une séance.</p>
+</div>
+</section>
+
+<section class="card" id="libsec" hidden>
+<div id="lib"></div>
+</section>
+</div>
+<div id="sess" hidden>
+<div class="pager" id="pager">
+<button id="pp" aria-label="Exercice précédent">‹</button><span id="plab"></span><button id="pnx" aria-label="Exercice suivant">›</button><button id="pov">Séance</button><button id="padd">+ Ajouter</button>
+</div>
+<div id="pgwrap"><div id="pgbody"></div></div>
+<section class="card" id="ovw" hidden>
+<label>Séance<input class="w" id="sn" placeholder="Nom de la séance"></label>
+<div id="ssl"></div>
+<div class="row"><button id="addex">Ajouter à la main</button><button id="addai">Ajouter par IA</button></div>
+<p class="mut">Les exercices reliés partagent la même page du PDF.</p>
+<div class="row"><button class="pri" id="sv1">Enregistrer la séance</button><button id="pdfs">PDF de la séance</button><button id="op">Nouvelle séance</button></div>
+</section>
+</div>
+<div id="toast" hidden></div>
+<div id="sh" hidden></div>
+<div id="ld" hidden role="status" aria-live="polite"><div class="ldb"><div class="spin" aria-hidden="true"></div><div id="ldt">Veuillez patienter…</div></div></div>
+<div id="park"><div id="ed" data-t="s">
+<div class="row" id="edtabs"><button data-t="s" class="on">Schéma</button><button data-t="f">Fiche</button></div>
+<section class="card sg">
+<div class="row"><div class="row" id="modes"></div><button class="pri" id="fsb">Modifier le schéma (plein écran)</button><button id="un">Annuler</button><button id="re">Rétablir</button></div>
+<svg id="sv" role="img" aria-label="Terrain de volley vu du dessus"></svg>
+<div id="sel"></div>
+</section>
+
+<section class="card sg">
+<div class="row" id="tabs"></div>
+<div class="row" id="pal"></div>
+</section>
+
+<section class="card fc">
+<label>Titre<textarea id="ti" rows="1" readonly tabindex="-1" inputmode="none"></textarea><button type="button" class="bigb" data-big="ti" data-t="Titre">Modifier</button></label>
+<label>Objectif<textarea id="ob" readonly tabindex="-1" inputmode="none"></textarea><button type="button" class="bigb" data-big="ob" data-t="Objectif">Modifier</button></label>
+<label>Description<textarea id="de" readonly tabindex="-1" inputmode="none"></textarea><button type="button" class="bigb" data-big="de" data-t="Description">Modifier</button></label>
+<label>Légende des numéros<textarea id="lg" readonly tabindex="-1" inputmode="none" placeholder="Une ligne par numéro, par exemple : 1. Service du coach"></textarea><button type="button" class="bigb" data-big="lg" data-t="Légende des numéros">Modifier</button></label>
+<div id="info"></div>
+</section>
+
+<section class="card"><div class="row"><button class="pri" id="lock">Verrouiller l’exercice</button><button id="pdf">PDF de cet exercice</button><button id="advb">💡 Avis IA</button><button id="regb" hidden>Décrire l’exercice (schéma + fiche)</button></div></section>
+</div></div>
+</main>
+<div id="ov" hidden></div>
+<div id="fs" hidden>
+<div id="fsv"></div>
+<div class="fl" id="ftl"><span class="row" id="fmodes"></span></div>
+<div class="fl" id="ftr"><button id="un2" aria-label="Annuler" title="Annuler">↶</button><button id="re2" aria-label="Rétablir" title="Rétablir">↷</button><button onclick="zb(1.4)" aria-label="Zoom avant">+</button><button onclick="zb(0.7)" aria-label="Zoom arrière">−</button><button onclick="fit()" aria-label="Tout voir">Tout</button><button id="fx" aria-label="Quitter le plein écran">✕</button></div>
+<div class="fl" id="frail"></div>
+<div id="fbot"><div class="fl" id="fsel"></div><div class="fl" id="tray" style="display:none"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const R={joueur:["Joueur","J","#64748b"],reception:["Réceptionneur","R","#2563eb"],passeur:["Passeur","P","#16a34a"],attaquant:["Attaquant","A","#dc2626"],libero:["Libéro","L","#b45309"],entraineur:["Entraîneur","E","#7c3aed"],serveur:["Serveur","S","#ea580c"],support:["Joueur sur support","J","#8b6b3e"],lanceur:["Lanceur","La","#0891b2"],recuperateur:["Récupérateur","Ré","#be185d"],bloqueur:["Bloqueur","B","#0f766e"],defenseur:["Défenseur","D","#a16207"],central:["Central","C","#0369a1"]};
+const M={plot:"Plot",cone:"Cône",cerceau:"Cerceau",ballon:"Ballon",cible:"Cible",chariot:"Chariot de ballons",panier:"Panier de basket",filetcible:"Filet cible passeur",haie:"Haies",echelle:"Échelle de rythme",chaise:"Chaise",mur:"Mur",panneau:"Panneau séparateur"};
+const D={fleche:"Flèche",ballonf:"Flèche ballon",ligne:"Ligne",zone:"Zone de travail"};
+const TG=[["Joueurs",Object.entries(R).map(([k,v])=>["player:"+k,v[0]])],["Matériel",Object.entries(M).map(([k,v])=>["mat:"+k,v])],["Dessin",[...Object.entries(D).map(([k,v])=>["draw:"+k,v]),["draw:terrain","Terrain"],["draw:filet","Filet"],["draw:ligne3m","Ligne des 3 m"]]],["Numéro",[["num:num","Numéro d’étape"]]]];
+const TL={};TG.forEach(g=>g[1].forEach(([v,l])=>TL[v]=l));
+const catSel=(id,cur)=>`<select id="${id}c" aria-label="Catégorie">${TG.map((g,i)=>`<option value="${i}"${g[1].some(x=>x[0]==cur)?" selected":""}>${g[0]}</option>`).join("")}</select>`;
+const itSel=(id,cur)=>{const gi=Math.max(0,TG.findIndex(g=>g[1].some(x=>x[0]==cur)));return`<select id="${id}" aria-label="Élément">${TG[gi][1].map(([v,l])=>`<option value="${v}"${v==cur?" selected":""}>${l}</option>`).join("")}</select>`};
+function typeOpts(c){return TG.map(g=>`<optgroup label="${g[0]}">${g[1].map(([v,l])=>`<option value="${v}"${v==c?" selected":""}>${l}</option>`).join("")}</optgroup>`).join("")}
+const S={mode:"half",items:[],sel:null,title:"",obj:"",desc:""};
+let nid=1,tab="p",drag=null;
+const sv=$("sv");
+const G=()=>S.mode=="half"?{W:296,H:296,x0:40,y0:40,w:216,h:216}:{W:512,H:296,x0:40,y0:40,w:432,h:216};
+const get=id=>S.items.find(i=>i.id==id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const two=i=>i.x1!=null;
+const nameOf=i=>i.k=="ant"?"Antenne":i.k=="player"?R[i.t][0]:i.k=="mat"?M[i.t]:i.k=="num"?"Numéro":D[i.t];
+
+function matShape(i){const{x,y}=i;
+ if(i.t=="plot")return`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="#f97316" stroke="#12202b" stroke-width="1.5"/>`;
+ if(i.t=="cone")return`<polygon points="${x},${y-9} ${x+8},${y+7} ${x-8},${y+7}" fill="#f97316" stroke="#12202b" stroke-width="1.5"/>`;
+ if(i.t=="cerceau")return`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#0ea5e9" stroke-width="4"/>`;
+ if(i.t=="ballon")return`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#12202b" stroke-width="2"/><path d="M${x-8} ${y}Q${x} ${y-6} ${x+8} ${y}" fill="none" stroke="#12202b" stroke-width="1.5"/>`;
+ if(i.t=="cible")return`<circle cx="${x}" cy="${y}" r="12" fill="#dc2626"/><circle cx="${x}" cy="${y}" r="8" fill="#fff"/><circle cx="${x}" cy="${y}" r="4" fill="#dc2626"/>`;
+ if(i.t=="panier")return`<rect x="${x-13}" y="${y-14}" width="26" height="4" rx="1" fill="#475569"/><circle cx="${x}" cy="${y-2}" r="8" fill="none" stroke="#ea580c" stroke-width="3"/><line x1="${x}" y1="${y-10}" x2="${x}" y2="${y-14}" stroke="#475569" stroke-width="2"/>`;
+ if(i.t=="filetcible")return`<rect x="${x-22}" y="${y-8}" width="44" height="16" fill="rgba(255,255,255,.4)" stroke="#12202b" stroke-width="1.5"/><path d="M${x-22} ${y-2}H${x+22}M${x-22} ${y+4}H${x+22}M${x-11} ${y-8}V${y+8}M${x} ${y-8}V${y+8}M${x+11} ${y-8}V${y+8}" stroke="#12202b" stroke-width=".8" fill="none"/><circle cx="${x+11}" cy="${y}" r="5" fill="#dc2626" stroke="#fff" stroke-width="1"/><circle cx="${x+11}" cy="${y}" r="2" fill="#fff"/>`;
+ if(i.t=="haie")return`<rect x="${x-15}" y="${y-2.5}" width="30" height="5" fill="#f97316" stroke="#12202b" stroke-width="1.2"/><rect x="${x-17}" y="${y-7}" width="4" height="14" rx="1" fill="#12202b"/><rect x="${x+13}" y="${y-7}" width="4" height="14" rx="1" fill="#12202b"/>`;
+ if(i.t=="echelle")return`<rect x="${x-27}" y="${y-9}" width="54" height="18" fill="rgba(234,179,8,.25)" stroke="#ca8a04" stroke-width="2"/><path d="M${x-18} ${y-9}V${y+9}M${x-9} ${y-9}V${y+9}M${x} ${y-9}V${y+9}M${x+9} ${y-9}V${y+9}M${x+18} ${y-9}V${y+9}" stroke="#ca8a04" stroke-width="2" fill="none"/>`;
+ if(i.t=="mur")return`<rect x="${x-34}" y="${y-6}" width="68" height="12" fill="#9ca3af" stroke="#12202b" stroke-width="1.5"/><path d="M${x-34} ${y}H${x+34}M${x-17} ${y-6}V${y}M${x+1} ${y-6}V${y}M${x+19} ${y-6}V${y}M${x-26} ${y}V${y+6}M${x-8} ${y}V${y+6}M${x+10} ${y}V${y+6}M${x+28} ${y}V${y+6}" stroke="#12202b" stroke-width="1" fill="none"/>`;
+ if(i.t=="panneau")return`<rect x="${x-30}" y="${y-3.5}" width="60" height="7" rx="1.5" fill="#2563eb" stroke="#12202b" stroke-width="1.3"/><rect x="${x-27}" y="${y-1.5}" width="16" height="3" fill="#fff" fill-opacity=".85"/><rect x="${x-8}" y="${y-1.5}" width="16" height="3" fill="#fff" fill-opacity=".85"/><rect x="${x+11}" y="${y-1.5}" width="16" height="3" fill="#fff" fill-opacity=".85"/><rect x="${x-25}" y="${y+3.5}" width="3" height="4" fill="#12202b"/><rect x="${x+22}" y="${y+3.5}" width="3" height="4" fill="#12202b"/>`;
+ if(i.t=="chaise")return`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="3" fill="#8b6b3e" stroke="#12202b" stroke-width="1.5"/><rect x="${x-9}" y="${y-12}" width="18" height="4.5" rx="1.5" fill="#5b4526" stroke="#12202b" stroke-width="1.2"/>`;
+ return`<rect x="${x-15}" y="${y-9}" width="30" height="18" rx="3" fill="#64748b" stroke="#12202b" stroke-width="1.5"/><circle cx="${x-5}" cy="${y-1}" r="4" fill="#fff"/><circle cx="${x+5}" cy="${y-1}" r="4" fill="#fff"/>`}
+
+function tr(o){
+ if(o.t!="fleche"&&o.t!="ballonf")return{};
+ const a={x:o.x1,y:o.y1},b={x:o.x2,y:o.y2},L=S.items.filter(q=>q.k=="player"||q.k=="mat");
+ const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),close=d<70;
+ const mv=(p,q,gap)=>{let n=null,d0=22;L.forEach(c=>{const dd=Math.hypot(c.x-p.x,c.y-p.y);if(dd<d0){d0=dd;n=c}});
+  if(!n)return p;const ex=q.x-p.x,ey=q.y-p.y,l=Math.hypot(ex,ey);if(!l)return p;
+  const k=(n.k=="player"?15:13)+gap;return{x:n.x+ex/l*k,y:n.y+ey/l*k}};
+ const a2=mv(a,b,close?1:2),b2=mv(b,a,close?2:6);
+ const len=Math.hypot(b2.x-a2.x,b2.y-a2.y),dot=(b2.x-a2.x)*dx+(b2.y-a2.y)*dy;
+ if(len<8||dot<=0){const l=d||1,ux=d?dx/l:1,uy=d?dy/l:0,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return{x1:mx-ux*6,y1:my-uy*6,x2:mx+ux*6,y2:my+uy*6,sw:1.4,stub:true}}
+ return{x1:a2.x,y1:a2.y,x2:b2.x,y2:b2.y,sw:len<40?1.6+1.4*Math.max(0,(len-8)/32):3}}
+function svgStr(){
+ const g=G(),{W,H,x0,y0,w,h}=g;
+ let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ar)"/></marker></defs>`;
+ s+=`<rect width="${W}" height="${H}" style="fill:var(--out)"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" style="fill:var(--court);stroke:var(--ln);stroke-width:3"/>`;
+ if(S.mode=="half"){s+=`<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" style="stroke:var(--net);stroke-width:5"/><line x1="${x0}" y1="${y0+72}" x2="${x0+w}" y2="${y0+72}" style="stroke:var(--ln);stroke-width:2"/>`}
+ else{const m=x0+w/2;s+=`<line x1="${m}" y1="${y0-8}" x2="${m}" y2="${y0+h+8}" style="stroke:var(--net);stroke-width:5"/>`+[m-72,m+72].map(x=>`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+h}" style="stroke:var(--ln);stroke-width:2"/>`).join("")}
+ const ant=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#dc2626" stroke="#fff" stroke-width="2"/>`;
+ s+=S.mode=="half"?ant(x0,y0)+ant(x0+w,y0):ant(x0+w/2,y0)+ant(x0+w/2,y0+h);
+ if(S.pos!==false)(S.mode=="half"?[0]:[0,1]).forEach(sd=>[[4,10.5,7.5],[3,10.5,4.5],[2,10.5,1.5],[5,16,7.5],[6,16,4.5],[1,16,1.5]].forEach(([n,x,y])=>{if(sd){x=18-x;y=9-y}const p=mapP(x,y,S.mode);s+=`<text x="${p.x}" y="${p.y+9}" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--ln);fill-opacity:.5" pointer-events="none">${n}</text>`}));
+ const I=S.items,sel=S.sel;
+ I.filter(i=>i.t=="zone").forEach(i=>{s+=`<rect data-id="${i.id}" x="${Math.min(i.x1,i.x2)}" y="${Math.min(i.y1,i.y2)}" width="${Math.abs(i.x2-i.x1)}" height="${Math.abs(i.y2-i.y1)}" fill="rgba(11,107,92,.18)" stroke="#0b6b5c" stroke-width="2.5" stroke-dasharray="6 4"/>`});
+ I.filter(i=>i.k=="mat").forEach(i=>{s+=`<g data-id="${i.id}" transform="rotate(${i.r||0} ${i.x} ${i.y}) translate(${i.x} ${i.y}) scale(${i.s||1}) translate(${-i.x} ${-i.y})"><circle cx="${i.x}" cy="${i.y}" r="18" fill="transparent"/>${matShape(i)}</g>`});
+ I.filter(i=>i.k=="ant").forEach(i=>{s+=`<g data-id="${i.id}"><circle cx="${i.x}" cy="${i.y}" r="16" fill="transparent"/><circle cx="${i.x}" cy="${i.y}" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="2"/></g>`});
+ I.filter(i=>i.k=="player").forEach(i=>{s+=`<g data-id="${i.id}">${i.t=="support"?`<rect x="${i.x-17}" y="${i.y-4}" width="34" height="20" rx="4" fill="#8b6b3e" stroke="#12202b" stroke-width="1.5"/>`:""}<circle cx="${i.x}" cy="${i.y-(i.t=="support"?6:0)}" r="13" fill="${i.t=="support"?"#64748b":R[i.t][2]}" stroke="#fff" stroke-width="2"/><text x="${i.x}" y="${i.y+5-(i.t=="support"?6:0)}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" pointer-events="none">${esc(i.l)}</text></g>`});
+ I.filter(i=>i.t=="fleche"||i.t=="ballonf"||i.t=="ligne").forEach(o=>{const i={...o,...tr(o)};
+  s+=`<g data-id="${i.id}"><line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" stroke="transparent" stroke-width="20"/><line x1="${i.x1}" y1="${i.y1}" x2="${i.x2}" y2="${i.y2}" style="stroke:var(--ar)" stroke-width="${i.sw||3}" ${i.t=="ballonf"?'stroke-dasharray="7 5"':""} ${i.t!="ligne"?'marker-end="url(#ah)"':""} pointer-events="none"/></g>`;
+  if(i.n)s+=`<circle cx="${(i.x1+i.x2)/2}" cy="${(i.y1+i.y2)/2}" r="9" style="fill:var(--ac)" stroke="#fff" stroke-width="1.5" pointer-events="none"/><text x="${(i.x1+i.x2)/2}" y="${(i.y1+i.y2)/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" pointer-events="none">${esc(i.n)}</text>`});
+ I.filter(i=>i.k=="num").forEach(i=>{s+=`<g data-id="${i.id}"><circle cx="${i.x}" cy="${i.y}" r="11" style="fill:var(--ac)" stroke="#fff" stroke-width="2"/><text x="${i.x}" y="${i.y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" pointer-events="none">${esc(i.l)}</text></g>`});
+ const c0=get(sel),c=c0&&two(c0)&&c0.t!="zone"?(()=>{const r=tr(c0);return r.stub?c0:{...c0,...r}})():c0;
+ if(c){if(two(c))s+=[1,2].map(n=>`<circle data-id="${c.id}" data-h="${n}" cx="${c["x"+n]}" cy="${c["y"+n]}" r="10" style="fill:var(--ac)" stroke="#fff" stroke-width="2.5"/>`).join("");
+  else s+=`<circle cx="${c.x}" cy="${c.y}" r="${c.k=="mat"?({echelle:32,filetcible:26,haie:20,mur:38,panneau:34}[c.t]||19)*(c.s||1):19}" fill="none" style="stroke:var(--ac)" stroke-width="3" stroke-dasharray="5 3" pointer-events="none"/>`}
+ return s}
+function draw(){const v=vb();sv.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${vh(v)}`);sv.innerHTML=svgStr();
+}
+function panel(){const i=get(S.sel),p=$("sel");
+ if(i&&i.k=="ant"){p.innerHTML=`<b>Antenne</b><span class="mut">Glissez-la le long du filet.</span><button class="bad" onclick="del()">Retirer</button>`;return}
+ if(!i){p.innerHTML=`<span class="mut">Touchez un élément pour le modifier, glissez-le pour le déplacer.</span>`;return}
+ let h=`<b>${nameOf(i)}</b>`;
+ if(i.k=="player")h+=`<input value="${esc(i.l)}" maxlength="3" oninput="setL(this.value)" aria-label="Numéro ou lettre">`;
+ h+=`<select onchange="morph(this.value)" aria-label="Changer en un autre élément">${typeOpts(i.k+":"+i.t)}</select>`;
+ if(i.t=="fleche"||i.t=="ballonf")h+=`<input type="number" min="1" max="9" value="${esc(i.n||"")}" placeholder="N°" oninput="setN(this.value)" aria-label="Numéro d’étape">`;
+ if(i.k=="num")h+=`<input value="${esc(i.l)}" maxlength="2" oninput="setL(this.value)" aria-label="Numéro">`;
+ if(i.k=="mat")h+=`<button onclick="rot(-15)" aria-label="Pivoter à gauche">⟲</button><button onclick="rot(15)" aria-label="Pivoter à droite">⟳</button><button onclick="siz(.85)" aria-label="Réduire">−</button><button onclick="siz(1.18)" aria-label="Agrandir">+</button>`;
+ p.innerHTML=h+`<button onclick="dup()">Dupliquer</button><button class="bad" onclick="del()">Supprimer</button>`}
+function info(){const pl=S.items.filter(i=>i.k=="player"&&i.t!="entraineur").length,co=S.items.some(i=>i.t=="entraineur"),m={};
+ S.items.filter(i=>i.k=="mat").forEach(i=>m[i.t]=(m[i.t]||0)+1);
+ const e=Object.entries(m);
+ $("info").innerHTML=`<p><b>Joueurs :</b> ${pl}${co?" (+ entraîneur)":""}</p><p><b>Matériel :</b> ${e.length?e.map(([k,v])=>M[k]+" ×"+v).join(", "):"aucun"}</p>`}
+function ui(){draw();panel();info();modes()}
+function togAnt(){const a=S.items.find(i=>i.k=="ant");snap();if(a){S.items=S.items.filter(i=>i!==a);if(S.sel==a.id)S.sel=null}else{const q=G(),i={id:nid++,k:"ant",t:"ant"};i.x=q.x0+q.w/2;i.y=S.mode=="full"?q.y0+q.h/2:q.y0;S.items.push(i);S.sel=i.id}ui()}
+function setL(v){snap("l"+S.sel);get(S.sel).l=v;draw()}
+function setR(v){snap();const i=get(S.sel);i.t=v;if(R[v][1]!=i.l&&/^[A-Z]$/.test(i.l))i.l=R[v][1];ui()}
+function morph(v){const i=get(S.sel);if(!i)return;const[k,tp]=v.split(":");if(i.k==k&&i.t==tp)return;snap();
+ const was2=two(i),px=was2?(i.x1+i.x2)/2:i.x,py=was2?(i.y1+i.y2)/2:i.y,oK=i.k,oT=i.t,oL=i.l,e={x1:i.x1,y1:i.y1,x2:i.x2,y2:i.y2,n:i.n};
+ ["x","y","x1","y1","x2","y2","l","n"].forEach(a=>delete i[a]);i.k=k;i.t=tp;
+ if(k=="draw"){if(was2){i.x1=e.x1;i.y1=e.y1;i.x2=e.x2;i.y2=e.y2}else{const z=tp=="zone";i.x1=px-(z?40:30);i.y1=py-(z?30:0);i.x2=px+(z?40:30);i.y2=py+(z?30:0)}
+  if((tp=="fleche"||tp=="ballonf")&&e.n)i.n=e.n}
+ else{i.x=px;i.y=py;
+  if(k=="player")i.l=(oK=="player"&&oL&&oL!=R[oT][1])?oL:R[tp][1];
+  if(k=="num")i.l=((oK=="player"||oK=="num")&&/^\d{1,2}$/.test(oL||""))?oL:nextNum()}
+ if(k!="mat"){delete i.r;delete i.s}
+ const g=G();["x","x1","x2"].forEach(a=>{if(i[a]!=null)i[a]=Math.max(6,Math.min(g.W-6,i[a]))});["y","y1","y2"].forEach(a=>{if(i[a]!=null)i[a]=Math.max(6,Math.min(g.H-6,i[a]))});
+ ui()}
+function setN(v){snap("n"+S.sel);get(S.sel).n=v;draw()}
+function del(){snap();S.items=S.items.filter(i=>i.id!=S.sel);S.sel=null;ui()}
+
+function add(k,t){snap();const g=G(),cx=g.x0+g.w/2+(nid%5)*10-20,cy=g.y0+g.h/2+(nid%4)*10-15,i={id:nid++,k,t};
+ if(k=="draw"){const z=t=="zone";Object.assign(i,{x1:cx-(z?40:30),y1:cy-(z?30:0),x2:cx+(z?40:30),y2:cy+(z?30:0)})}
+ else{i.x=cx;i.y=cy;if(k=="player")i.l=R[t][1];if(k=="num")i.l=nextNum()}
+ S.items.push(i);S.sel=i.id;ui()}
+
+function pt(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return{x:p.x,y:p.y}}
+sv.addEventListener("pointerdown",e=>{
+ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});sv.setPointerCapture(e.pointerId);
+ if(ptrs.size>=2){if(drag&&drag.s0)S.items=JSON.parse(drag.s0).items;drag=null;pin=null;pinchMove();ui();return}
+ const h=e.target.closest("[data-h]"),el=e.target.closest("[data-id]");
+ if(el){S.sel=+el.dataset.id;drag={id:S.sel,h:h?h.dataset.h:"m",p:pt(e),s0:JSON.stringify(st()),att:attOf(get(S.sel))}}
+ else{S.sel=null;drag=G().W-vb().w>1?{pan:true,q:{x:e.clientX,y:e.clientY}}:null}
+ ui()});
+function attOf(i){if(!i||two(i)||i.k=="ant"||i.k=="num")return[];const pts=S.items.filter(q=>q.k=="player"||q.k=="mat");
+ return S.items.filter(a=>a.k=="draw"&&(a.t=="fleche"||a.t=="ballonf")).filter(a=>{let n=null,d0=40;pts.forEach(q=>{const dd=Math.hypot(q.x-a.x1,q.y-a.y1);if(dd<d0){d0=dd;n=q}});return n===i}).map(a=>a.id)}
+sv.addEventListener("pointermove",e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size>=2){pinchMove();return}
+ if(!drag)return;
+ if(drag.pan){const v=vb(),L=lay(v);const[dx,dy]=loc(e.clientX-drag.q.x,e.clientY-drag.q.y);v.x-=dx/L.k;v.y-=dy/L.k;drag.q={x:e.clientX,y:e.clientY};V=clampV(v);draw();return}
+ const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y,g=G(),i=get(drag.id);drag.p=p;
+ const cx=v=>Math.max(6,Math.min(g.W-6,v)),cy=v=>Math.max(6,Math.min(g.H-6,v));
+ if(drag.h=="1"){i.x1=cx(i.x1+dx);i.y1=cy(i.y1+dy)}
+ else if(drag.h=="2"){i.x2=cx(i.x2+dx);i.y2=cy(i.y2+dy)}
+ else if(two(i)){i.x1=cx(i.x1+dx);i.y1=cy(i.y1+dy);i.x2=cx(i.x2+dx);i.y2=cy(i.y2+dy)}
+ else if(i.k=="ant"){const q=G();if(S.mode=="full"){i.x=q.x0+q.w/2;i.y=Math.max(q.y0,Math.min(q.y0+q.h,i.y+dy))}else{i.y=q.y0;i.x=Math.max(q.x0,Math.min(q.x0+q.w,i.x+dx))}}
+ else{const ox=i.x,oy=i.y;i.x=cx(i.x+dx);i.y=cy(i.y+dy);const ax=i.x-ox,ay=i.y-oy;(drag.att||[]).forEach(id=>{const a=get(id);if(a){a.x1+=ax;a.y1+=ay;a.x2+=ax;a.y2+=ay}})}
+ draw()});
+["pointerup","pointercancel"].forEach(n=>sv.addEventListener(n,up));
+
+function pal(){
+ $("tabs").innerHTML=[["p","Joueurs"],["m","Matériel"],["d","Dessin"]].map(([k,n])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';pal()">${n}</button>`).join("");
+ const L=tab=="p"?Object.entries(R).map(([k,v])=>`<button onclick="add('player','${k}')"><span class="dot" style="background:${v[2]}"></span>${v[0]}</button>`)
+  :tab=="m"?Object.entries(M).map(([k,v])=>`<button onclick="add('mat','${k}')">${v}</button>`)
+  :Object.entries(D).map(([k,v])=>`<button onclick="add('draw','${k}')">${v}</button>`).concat([`<button onclick="add('num','num')">Numéro</button>`]);
+ $("pal").innerHTML=L.join("")}
+function modes(){$("fmodes").innerHTML=$("modes").innerHTML=[["half","Demi-terrain"],["full","Terrain complet"]].map(([k,n])=>`<button class="${S.mode==k?"on":""}" onclick="setMode('${k}')">${n}</button>`).join("")+`<button class="${S.pos!==false?"on":""}" onclick="S.pos=S.pos===false;modes();ui()">Postes 1 à 6</button><button class="${S.items.some(i=>i.k=="ant")?"on":""}" onclick="togAnt()">${S.items.some(i=>i.k=="ant")?"Retirer l’antenne":"Antenne supplémentaire"}</button>`}
+function setMode(m){snap();S.mode=m;V=null;S.items.filter(i=>i.k=="ant").forEach(a=>{const q=G();a.x=q.x0+q.w/2;a.y=m=="full"?q.y0+q.h/2:q.y0});const g=G();S.items.forEach(i=>{["x","x1","x2"].forEach(a=>{if(i[a]!=null)i[a]=Math.min(i[a],g.W-8)})});modes();ui()}
+
+function demo(){if(SS.cur<0)addEx();snap();setTimeout(showEx,0);
+ nid=1;const P=(t,x,y,l)=>({id:nid++,k:"player",t,...mapP(x,y,"full"),l}),Mt=(t,x,y)=>({id:nid++,k:"mat",t,...mapP(x,y,"full")}),A=(t,a,b,c,d,n)=>{const p=mapP(a,b,"full"),q=mapP(c,d,"full");return{id:nid++,k:"draw",t,x1:p.x,y1:p.y,x2:q.x,y2:q.y,n}};
+ S.mode="full";S.sel=null;
+ S.items=[P("reception",16,7.5,"R1"),P("reception",16.5,4.5,"R2"),P("reception",16,1.5,"R3"),P("passeur",10.5,3,"P"),P("attaquant",10.5,7.5,"A1"),P("attaquant",12.5,8.2,"A2"),P("entraineur",-1,4.5,"E"),Mt("ballon",-1,6),Mt("chariot",-1,2.2),
+  A("ballonf",-1,4.5,16.5,4.5),A("ballonf",16.5,4.5,10.5,3),A("ballonf",10.5,3,10.5,7.5),A("ballonf",10.5,7.5,6,6),...[[7.75,3.9,"1"],[13.5,3,"2"],[11.2,5.25,"3"],[8.25,7.4,"4"]].map(([x,y,l])=>({id:nid++,k:"num",t:"num",...mapP(x,y,"full"),l}))];
+ S.leg="1. Service du coach\n2. Réception vers le passeur\n3. Passe à l’attaquant\n4. Attaque";S.title="Réception, passe, attaque";S.obj="Enchaîner réception, passe et attaque dans le bon tempo.";
+ S.desc="Le coach sert depuis l’extérieur du terrain. Un réceptionneur reçoit vers le passeur, qui pénètre entre les postes 2 et 3 et distribue aux attaquants en poste 4. Les joueurs tournent à la fin de l’action.";
+ sync()}
+function sync(){hb();modes();pal();$("ti").value=S.title;$("ob").value=S.obj;$("de").value=S.desc;$("lg").value=S.leg||"";updAdv();ui()}
+function updAdv(){const b=$("advb");if(b)b.hidden=!(String(S.desc||"").trim()||String(S.obj||"").trim());const r=$("regb");if(r)r.hidden=false}
+$("ex").onclick=demo;$("gen").onclick=()=>{if(IMG.length)fsReq();gen()};
+/* --- IA : une seule fonction (askAI) à remplacer pour changer de moteur --- */
+const AIRULES=`Tu convertis la description d’un exercice de volley-ball en JSON strict. Réponds uniquement par un objet JSON, sans texte autour.
+Repère : terrain complet vu du dessus, x de 0 à 18 (0 = ligne de fond gauche, 9 = filet, 18 = ligne de fond droite), y de 0 à 9 (largeur). On peut sortir du terrain (x de -3 à 21, y de -2 à 11) pour le coach, un serveur ou le matériel.
+Règles :
+1. Les serveurs (ou le coach qui sert) sont toujours d’un côté du filet, les réceptionneurs toujours de l’autre. Par défaut : serveurs à gauche (x<9), réceptionneurs à droite (x>9).
+2. mode = "full" par défaut dès qu’il y a service et réception ou deux côtés. mode = "half" seulement si la description demande un demi-terrain ; dans ce cas tout est du côté droit (x entre 9 et 18), et le coach ou serveur est juste derrière le filet (x entre 7 et 9) ou derrière la ligne de fond (x entre 18 et 21).
+3. Postes pour l’équipe de droite (x>9) : avant près du filet x=10.5 : poste 4 y=7.5, poste 3 y=4.5, poste 2 y=1.5. Arrière x=16 : poste 5 y=7.5, poste 6 y=4.5, poste 1 y=1.5. Pour une équipe à gauche : x devient 18-x et y devient 9-y.
+3 ter bis. Les postes 2 et 4 sont les deux postes contre les antennes (extrémités du filet) : ne les confonds jamais. Équipe de droite : poste 2 y=1.5 et poste 4 y=7.5. Équipe de gauche : poste 2 y=7.5 et poste 4 y=1.5.
+3 bis. Point de pénétration du passeur : toujours entre le poste 2 et le poste 3 (équipe de droite : x=10.5, y=3 ; équipe de gauche : x=7.5, y=6). Le ballon de réception est dirigé vers ce point et le passeur fait ses passes depuis ce point, même si la description dit « poste 2 ». S’il part d’ailleurs (par exemple du poste 1), place-le à son départ et ajoute une fleche de déplacement vers ce point.
+3 quater. Si le départ et l’arrivée d’une flèche sont très proches (moins de 2 m), fais une flèche courte d’environ 1 m plutôt que de relier les centres.
+3 quinquies. Aucun texte dans le schéma : n’écris aucun mot sur le terrain (pas d’étiquette, pas de nom de zone) ; seuls les numéros d’étape (k:num) et les lettres ou numéros des joueurs sont permis.
+3 ter. Les flèches vont du centre de l’élément de départ au centre de l’élément d’arrivée : l’application les raccourcit pour ne pas recouvrir les pastilles.
+4. Si une information essentielle manque (qui est d’un côté du filet, de quel côté sont les réceptionneurs...), réponds {"questions":[{"id":"q1","text":"...","options":["...","..."]}]} : 2 questions maximum, 2 à 4 options courtes, la plus probable en premier. Ne pose aucune question si la réponse est déjà dans la description ou dans les réponses fournies.
+5. Sinon réponds {"title":"","objective":"","description":"","legend":["phrase de l’étape 1","phrase de l’étape 2"],"mode":"full ou half","items":[...]}.
+5 bis. Si la description, le texte lu ou les images contiennent plusieurs exercices distincts (une séance), réponds {"sessionTitle":"","exercises":[{...même format que la règle 5...},{...}]}, 6 exercices maximum, dans l’ordre. Chaque exercice est indépendant : ses propres items, sa propre légende, numéros d’étape repartant de 1. Ajoute "linkPrevious":true dans un exercice seulement si l’entraîneur dit qu’il est la suite du précédent.
+Éléments de items :
+{"k":"player","t":"joueur|reception|passeur|attaquant|libero|entraineur|serveur|support|lanceur|recuperateur|bloqueur|defenseur|central","x":0,"y":0,"l":"R1"} (l = lettre ou numéro, 3 caractères max)
+{"k":"mat","t":"plot|cone|cerceau|ballon|cible|chariot|panier|filetcible|haie|echelle|chaise|mur|panneau","x":0,"y":0,"r":0,"s":1} (panier = panier de basket, filetcible = filet d’entraînement avec cible pour le passeur, haie = haies, echelle = échelle de rythme, chaise = chaise vide, mur = mur, panneau = panneau séparateur de terrain (long et fin) ; r = rotation en degrés : 0 = allongé dans le sens de la longueur du terrain, donc perpendiculaire au filet, 90 = parallèle au filet ; s = taille, 1 = normale, 2 = double)
+{"k":"draw","t":"fleche|ballonf|ligne|zone","x1":0,"y1":0,"x2":0,"y2":0} (fleche = déplacement ou rotation d’un joueur, ballonf = trajet du ballon)
+{"k":"num","t":"num","x":0,"y":0,"l":"1"} (numéro d’étape, élément à part : place-le près du milieu de la flèche concernée, décalé d’environ 0.7 m sur le côté, sans le superposer à une pastille ; n’utilise pas de champ n sur les flèches)
+Le coach est un player "entraineur". Place le matériel cité. Ajoute les flèches nécessaires, simples et lisibles, et numérote les étapes dans l’ordre. Titre, objectif et description : français, courts. legend : une phrase très courte par numéro, dans l’ordre (la première correspond au numéro 1). Un joueur debout sur un banc, une chaise ou une table est un player de rôle "support".`;
+const TYPELIST=TG.flatMap(g=>g[1].map(x=>x[0])).join(", ");
+const XC=["#f59e0b","#38bdf8","#f472b6","#a3e635","#c084fc","#fb923c"];
+const ANRULES=`Tu analyses une ou plusieurs images pour un entraîneur de volley-ball : photo d’un schéma d’exercice dessiné à la main ou imprimé, et/ou texte écrit à la main. Réponds uniquement par un objet JSON, sans texte autour.
+Format : {"transcript":"","exercises":[{"title":""}],"elements":[{"ex":0,"img":0,"t":"player:reception","label":"Réceptionneur 1","x":0.25,"y":0.8,"x2":null,"y2":null}],"unclear":["..."]}
+- transcript : recopie fidèlement le texte manuscrit ou imprimé lisible sur les images (chaîne vide s’il n’y en a pas).
+- exercises : un élément par exercice distinct, dans l’ordre de lecture (un seul s’il n’y en a qu’un). title = titre lu ou court titre déduit.
+- elements : chaque élément visible du schéma, un par objet ou joueur (compte-les séparément). ex = numéro de l’exercice (à partir de 0), img = numéro de l’image (à partir de 0), label = nom court en français (ex. « Passeur », « Plot 2 »).
+  Coordonnées relatives à l’image : x de 0 (gauche) à 1 (droite), y de 0 (haut) à 1 (bas). Pour un joueur, du matériel ou un numéro : x,y = centre, x2 et y2 = null. Pour une flèche ou une ligne : x,y = départ, x2,y2 = arrivée. Pour une zone : x,y et x2,y2 = deux coins opposés. Une flèche est un seul élément.
+  t = type exact à copier parmi : ${TYPELIST}.
+  player:reception = réceptionneur, player:lanceur = joueur qui lance le ballon, player:recuperateur = joueur qui récupère le ballon, player:bloqueur = joueur au filet qui bloque, player:central = joueur central (au filet, au milieu), player:defenseur = joueur de défense, player:support = joueur debout sur un banc, une chaise ou une table, draw:terrain = contour d’un terrain de volley dessiné (x,y et x2,y2 = deux coins opposés du rectangle ; un contour de terrain n’est JAMAIS une zone), draw:filet = le filet dessiné (x,y et x2,y2 = ses deux extrémités ; un seul par terrain, en travers du terrain), draw:ligne3m = une ligne des 3 m dessinée (règle : un terrain COMPLET a deux lignes des 3 m avec le filet exactement entre les deux, au milieu ; un DEMI-terrain n’a qu’une ligne des 3 m, et le filet est alors le côté du rectangle le plus proche de cette ligne, parallèle à elle) (x,y et x2,y2 = ses deux extrémités ; une de chaque côté du filet, parallèle au filet), draw:zone = uniquement une zone de travail marquée en plus du terrain (sinon n’en mets pas), draw:fleche = déplacement d’un joueur, draw:ballonf = trajet du ballon, num:num = numéro d’étape écrit sur le schéma (label = le chiffre), mat:chaise = chaise vide, mat:mur = mur, mat:panneau = panneau séparateur de terrain (long et fin).
+- Le TEXTE n’est JAMAIS un élément : mots, titres, légendes, noms écrits sur la feuille (PASSEURS, PANIER, TERRAIN 1, SERVICE, CADDIE…), lettres isolées, annotations : ne les mets PAS dans elements, ils vont uniquement dans transcript. Seuls comptent les symboles du schéma (joueurs, matériel, flèches, lignes, zones, terrain, filet, lignes des 3 m) et les numéros d’étape (chiffres) placés sur le schéma.
+- unclear : ce qui est illisible ou ambigu, une phrase chacun, 3 maximum (sinon []).
+Un terrain COMPLET montre trois traits parallèles à l’intérieur : au milieu le filet, et de chaque côté du filet une ligne des 3 m : repère bien les TROIS (ne retourne pas seulement deux traits). Place d’abord un élément draw:terrain pour chaque terrain dessiné, puis son draw:filet et ses draw:ligne3m quand ils sont visibles (le filet est le trait qui coupe le terrain en deux côtés ; les lignes des 3 m sont les traits parallèles au filet à environ un tiers de chaque demi-terrain). Un joueur ou un objet dessiné en dehors du contour d’un terrain (derrière la ligne de fond, sur les côtés, côté service ou remplaçants) garde ses vraies coordonnées hors du rectangle : ne le ramène pas dans le terrain.
+Si l’image ne contient aucun schéma de volley-ball, elements est une liste vide. N’invente rien qui n’est pas visible.`;
+const IMG=[];
+function genState(){$("gen").disabled=busy||!($("txt").value.trim()||IMG.length)}
+function showLd(m){const l=$("ld");$("ldt").textContent=m||"Veuillez patienter…";l.hidden=false;document.body.setAttribute("aria-busy","true")}
+function hideLd(){$("ld").hidden=true;document.body.removeAttribute("aria-busy")}
+function thumbs(){genState();$("thumbs").innerHTML=IMG.map((m,i)=>`<span class="th"><img src="${m.url}" alt="Image ${i+1}"><button onclick="rmImg(${i})" aria-label="Retirer l’image ${i+1}">✕</button></span>`).join("")}
+function rmImg(i){URL.revokeObjectURL(IMG[i].url);IMG.splice(i,1);thumbs()}
+async function prep(f){const u=URL.createObjectURL(f),im=new Image();
+ try{await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=u});
+  const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
+  const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);
+  const b=await new Promise((ok,ko)=>cv.toBlob(bb=>bb?ok(bb):ko(),"image/jpeg",.85));
+  return{blob:b,url:URL.createObjectURL(b),w:cv.width,h:cv.height}}
+ finally{URL.revokeObjectURL(u)}}
+async function addImgs(fs){showLd("Chargement de la photo…");try{for(const f of fs){if(IMG.length>=4){aiMsg("4 images maximum.");break}
+  try{IMG.push(await prep(f))}catch(e){aiMsg("Image illisible. Essayez une autre photo.")}}}finally{hideLd();thumbs()}}
+$("cam").onclick=()=>$("fcam").click();$("gal").onclick=()=>$("fgal").click();
+["fcam","fgal"].forEach(id=>$(id).onchange=async e=>{const fs=[...e.target.files];e.target.value="";await addImgs(fs);if(IMG.length&&fs.length)photoAsk()});
+let PROMPTED=false;
+function photoAsk(step){const ov=$("ov");ov.hidden=false;
+ ov.innerHTML=step=="txt"?`<div class="dlg big" role="dialog" aria-modal="true"><b>Votre consigne</b><textarea id="pq" placeholder="Ex. : le passeur pénètre entre les postes 2 et 3">${esc($("txt").value)}</textarea><div class="row"><button class="pri" data-a="go">Analyser la photo</button><button data-a="back">Retour</button></div></div>`
+ :step=="prompt"?`<div class="dlg" role="dialog" aria-modal="true"><b>Consigne</b><p class="mut">Voulez-vous ajouter une consigne (règles, rôles, rotations) ou passer directement à l’analyse ?</p><button class="pri" data-a="direct">Analyser directement</button><button data-a="txt">Écrire une consigne</button><button data-a="back">Retour</button></div>`
+ :`<div class="dlg" role="dialog" aria-modal="true"><b>Photo ajoutée</b><p class="mut">Comment repérer les éléments du dessin ? Le terrain est toujours reconnu automatiquement par l’IA, avec votre validation.</p><button class="pri" data-a="auto">Détection automatique : l’IA repère tout</button><button data-a="manual">Sélection manuelle : je place les points</button><button data-a="more">Ajouter une autre photo</button><button data-a="no">Plus tard</button></div>`;
+ ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,q=ov.querySelector("#pq");
+  if(q&&(a=="back"||a=="go")){$("txt").value=q.value;$("txt").dispatchEvent(new Event("input",{bubbles:true}))}
+  if(a=="auto"||a=="manual"){METHOD=a;photoAsk("prompt");return}
+  if(a=="txt"){photoAsk("txt");return}
+  if(a=="back"){photoAsk(q?"prompt":"");return}
+  ov.hidden=true;ov.onclick=null;ov.innerHTML="";
+  if(a=="more")$("gal").click();else if(a=="direct"||a=="go"){PROMPTED=true;fsReq();gen()}}}
+function fsReq(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}catch(e){}}
+function fsExit(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function clearInputs(){IMG.forEach(m=>{try{URL.revokeObjectURL(m.url)}catch(e){}});IMG.length=0;thumbs();$("txt").value="";genState()}
+const AIS={p:"claude",k:"",m:"gemini-flash-latest"};
+try{const j=JSON.parse(localStorage.getItem("fvAI")||"{}");if(j.p)AIS.p=j.p;if(j.k)AIS.k=j.k;if(j.m&&j.m!="gemini-2.5-flash")AIS.m=j.m}catch(e){}
+if(!window.claude&&AIS.p=="claude")AIS.p="gemini";
+function aiSave(){try{localStorage.setItem("fvAI",JSON.stringify(AIS))}catch(e){}aiBtn()}
+function aiBtn(){const b=$("aib");if(b)b.textContent="IA : "+(AIS.p=="gemini"?"Gemini":"Claude")}
+const b64=bl=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=ko;r.readAsDataURL(bl)});
+function geminiSample(){return{limits:async()=>({images:{maxCount:8}}),
+ json:async(p,o)=>{if(!AIS.k)throw{code:"no_key"};
+  const parts=[{text:p}];for(const bl of ((o&&o.images)||[]))parts.push({inline_data:{mime_type:bl.type||"image/jpeg",data:await b64(bl)}});
+  const call=async m=>{try{return await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":AIS.k},body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{responseMimeType:"application/json",temperature:.3}})})}catch(e){throw{code:"network"}}};
+  let r=await call(AIS.m||"gemini-flash-latest");
+  if(r.status==404){let ms=[];try{const l=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":AIS.k}});ms=((await l.json()).models||[])}catch(e){}
+   const ver=n=>{const x=/gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/.exec(n);return x?(+x[1])*10-(x[2]?1:0):-1};
+   const c=ms.filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")).map(x=>String(x.name||"").replace(/^models\//,"")).filter(n=>ver(n)>=0).sort((a,b)=>ver(b)-ver(a));
+   for(const m of c.slice(0,3)){const r2=await call(m);if(r2.status!=404){r=r2;AIS.m=m;aiSave();break}}
+   if(r.status==404)throw{code:"gem_err",detail:"aucun modèle Gemini disponible ("+(c.length?c.slice(0,3).join(", "):"liste vide")+")"}}
+  const busy=s=>s>=500&&s<600;
+  for(let n=0;n<3&&busy(r.status);n++){await new Promise(z=>setTimeout(z,1500*(n+1)));r=await call(AIS.m||"gemini-flash-latest")}
+  if(busy(r.status)){const r2=await call("gemini-flash-lite-latest");if(!busy(r2.status)&&r2.status!=404)r=r2}
+  if(busy(r.status))throw{code:"gem_busy"};
+  if(r.status==429)throw{code:"rate_limited"};
+  if(r.status==400||r.status==401||r.status==403){let m="";try{m=(await r.json()).error.message||""}catch(e){}throw{code:/key|API/i.test(m)?"bad_key":"gem_err",detail:m}}
+  if(!r.ok)throw{code:"gem_err",detail:"HTTP "+r.status};
+  let j;try{j=await r.json()}catch(e){throw{code:"invalid_json"}}
+  const tx=(((j.candidates||[])[0]||{}).content||{}).parts;const s=tx&&tx.map(x=>x.text||"").join("");
+  if(!s)throw{code:"invalid_json"};
+  try{return JSON.parse(s.replace(/^```(?:json)?\s*|\s*```$/g,""))}catch(e){throw{code:"invalid_json"}}}}}
+async function getSample(){if(AIS.p=="gemini")return geminiSample();const s=window.claude&&await claude.use("sample");if(!s)throw{code:"unavailable"};return s}
+function aiForm(){const ov=$("ov");ov.hidden=false;
+ ov.innerHTML=`<div class="dlg cf" role="dialog" aria-modal="true"><b>Choisir l’IA</b><div class="cfb">
+ <div class="chips">${window.claude?`<button data-p="claude" class="${AIS.p=="claude"?"on":""}">Claude</button>`:""}<button data-p="gemini" class="${AIS.p=="gemini"?"on":""}">Gemini (gratuit)</button></div>
+ ${AIS.p=="gemini"?`<p class="mut">Clé gratuite : aistudio.google.com/apikey (compte Google). Elle reste enregistrée seulement sur cet appareil.</p>
+ <label>Clé Gemini<input class="w" id="gk" type="password" autocomplete="off" value="${esc(AIS.k)}"></label>
+ <label>Modèle<input class="w" id="gm" value="${esc(AIS.m)}" placeholder="gemini-flash-latest"></label>`:`<p class="mut">Claude : utilise l’IA de Claude, sans clé.</p>`}
+ </div><div class="row"><button class="pri" data-a="ok">Enregistrer</button><button data-a="no">Fermer</button></div></div>`;
+ ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  const sv=()=>{const k=$("gk"),m=$("gm");if(k)AIS.k=k.value.trim();if(m)AIS.m=m.value.trim()||"gemini-flash-latest"};
+  if(b.dataset.p){sv();AIS.p=b.dataset.p;aiSave();aiForm();return}
+  if(b.dataset.a=="ok")sv();aiSave();ov.hidden=true;ov.onclick=null;ov.innerHTML=""}}
+async function imgOpts(s){let L=null;try{L=await s.limits()}catch(e){}
+ if(L&&!L.images)throw{code:"images_unavailable"};
+ const mx=(L&&L.images&&L.images.maxCount)||4;return{modelTier:"default",images:IMG.slice(0,mx).map(m=>m.blob)}}
+let METHOD="auto";
+async function analyse(h,manual){const s=await getSample(),o=await imgOpts(s);let p=ANRULES;
+ if(h&&h.length)p+="\n\nL’entraîneur a pointé lui-même ces éléments sur l’image : leurs positions sont exactes et fiables, leur type proposé peut être faux. Reprends chacun de ces points dans elements avec exactement ses coordonnées (x, y, x2, y2), corrige son type et son nom d’après l’image, puis ajoute seulement les éléments visibles non couverts :\n"+h.map(descEl).join("\n");
+ if(manual&&!(h&&h.length))p+="\n\nMODE MANUEL : l’entraîneur placera lui-même les autres éléments. Dans elements, ne mets QUE la structure des terrains : t = draw:terrain (contour), draw:filet et draw:ligne3m. Aucun joueur, aucun matériel, aucune flèche. Garde transcript, exercises et unclear.";
+ return s.json(p,o)}
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const SYN={"player:support":["joueur sur support","support","banc","table"],"player:joueur":["joueur"],"player:reception":["receptionneur","reception","receveur"],"player:passeur":["passeur"],"player:attaquant":["attaquant"],"player:libero":["libero"],"player:entraineur":["entraineur","coach"],"player:serveur":["serveur"],"player:lanceur":["lanceur"],"player:recuperateur":["recuperateur"],"player:bloqueur":["bloqueur"],"player:central":["central"],"player:defenseur":["defenseur"],"mat:plot":["plot"],"mat:cone":["cone"],"mat:cerceau":["cerceau"],"mat:ballon":["ballon"],"mat:cible":["cible"],"mat:chariot":["chariot de ballons","chariot","panier de ballons"],"mat:panier":["panier de basket","panier basket","basket"],"mat:filetcible":["filet cible passeur","filet cible","filet"],"mat:haie":["haie"],"mat:echelle":["echelle de rythme","echelle"],"mat:chaise":["chaise"],"mat:mur":["mur"],"mat:panneau":["panneau separateur","panneau"],"draw:fleche":["fleche","deplacement"],"draw:ballonf":["fleche ballon","trajet du ballon","trajet","trajectoire"],"draw:ligne":["ligne","trait"],"draw:zone":["zone de travail","zone"],"draw:terrain":["terrain"],"num:num":["numero","chiffre"]};
+const SYNL=Object.entries(SYN).flatMap(([k,a])=>a.map(s=>[k,s])).sort((a,b)=>b[1].length-a[1].length);
+function matchType(txt){const s=norm(txt);if(!s)return null;
+ for(const[k,w]of SYNL){if(new RegExp("(^| )"+w+"s?( |$)").test(s)){const m=s.match(/\d+/);return{t:k,n:k=="num:num"&&m?m[0]:null}}}
+ const m=s.match(/^\d+$/);return m?{t:"num:num",n:m[0]}:null}
+const COURT=new Set(["draw:terrain","draw:filet","draw:ligne3m"]);
+function identify(an,manual){
+ const nz=v=>v!==null&&v!==undefined&&v!==""&&Number.isFinite(+v),c01=v=>Math.max(0,Math.min(1,+v));
+ const exs=(Array.isArray(an&&an.exercises)&&an.exercises.length?an.exercises:[{}]).slice(0,6).map(e=>({title:String(e&&e.title||"")}));
+ const els=[];let k0=1;
+ (Array.isArray(an&&an.elements)?an.elements:[]).slice(0,80).forEach(a=>{
+  if(!a||!TL[a.t]||!nz(a.x)||!nz(a.y))return;
+  if(a.t=="num:num"&&!/\d/.test(String(a.label||"")))return;
+  const d2=a.t.startsWith("draw:");if(d2&&!(nz(a.x2)&&nz(a.y2)))return;
+  const dg=String(a.label||"").match(/\d+/);
+  els.push({id:k0++,ex:Math.min(exs.length-1,Math.max(0,parseInt(a.ex)||0)),img:Math.min(IMG.length-1,Math.max(0,parseInt(a.img)||0)),t:a.t,label:a.t=="num:num"&&dg?"Numéro "+dg[0]:"",x:c01(a.x),y:c01(a.y),x2:d2?c01(a.x2):null,y2:d2?c01(a.y2):null,ok:false,pre:false,t0:a.t})});
+ (function deriveCourt(){
+  els.filter(e=>e.t=="draw:terrain").forEach(T=>{const im=IMG[T.img],W=im.w,H=im.h,x1=Math.min(T.x,T.x2)*W,x2=Math.max(T.x,T.x2)*W,y1=Math.min(T.y,T.y2)*H,y2=Math.max(T.y,T.y2)*H,w=x2-x1,h=y2-y1;if(w<10||h<10)return;
+   const inside=e=>{const mx=(e.x+e.x2)/2*W,my=(e.y+e.y2)/2*H;return e.img==T.img&&e.ex==T.ex&&mx>=x1-.05*w&&mx<=x2+.05*w&&my>=y1-.05*h&&my<=y2+.05*h};
+   const vert=e=>Math.abs(e.x2-e.x)*W<Math.abs(e.y2-e.y)*H;
+   const TY=els.filter(e=>(e.t=="draw:filet"||e.t=="draw:ligne3m")&&inside(e));
+   const ax=TY.length?(TY.filter(vert).length*2>=TY.length?"x":"y"):(w>=h?"x":"y");
+   const pos=e=>ax=="x"?(e.x+e.x2)/2*W:(e.y+e.y2)/2*H;
+   const lo=ax=="x"?x1:y1,hi=ax=="x"?x2:y2,L=hi-lo,cross=ax=="x"?h:w;
+   const len=e=>Math.hypot((e.x2-e.x)*W,(e.y2-e.y)*H);
+   const GE=els.filter(e=>e.t=="draw:ligne"&&inside(e)&&(vert(e)==(ax=="x"))&&len(e)>=.7*cross&&pos(e)>lo+.08*L&&pos(e)<hi-.08*L);
+   const C=[...TY,...GE];
+   const mk=(ty,p)=>{const e=ax=="x"?{x:p/W,y:y1/H,x2:p/W,y2:y2/H}:{x:x1/W,y:p/H,x2:x2/W,y2:p/H};
+    els.push({id:k0++,ex:T.ex,img:T.img,t:ty,label:"",...e,ok:false,pre:false,t0:ty,drv:true})};
+   const full=L/cross>=1.4||(!C.length&&Math.max(w,h)/Math.min(w,h)>=1.6&&(w>=h)==(ax=="x"));
+   const NET="draw:filet",M3="draw:ligne3m";
+   if(full){const c=lo+L/2,roles=[["n",c],["a",c-L/6],["b",c+L/6]],pr=[];
+    C.forEach(e=>roles.forEach(([r,p])=>{const d=Math.abs(pos(e)-p);if(e.t!="draw:ligne"||d<=.2*L)pr.push([d,e,r])}));pr.sort((a,b)=>a[0]-b[0]);
+    const got={},used=new Set();pr.forEach(([d,e,r])=>{if(got[r]||used.has(e))return;if(d>.2*L&&C.length>0&&r!="n"&&false)return;got[r]=e;used.add(e)});
+    Object.entries(got).forEach(([r,e])=>{const ty=r=="n"?NET:M3;if(e.t!=ty){e.t=ty;e.t0=ty}});
+    const np=got.n?pos(got.n):(got.a&&got.b?(pos(got.a)+pos(got.b))/2:c);
+    if(!got.n)mk(NET,np);
+    if(!got.a)mk(M3,got.b?2*np-pos(got.b):np-L/6);
+    if(!got.b)mk(M3,got.a?2*np-pos(got.a):np+L/6)}
+   else if(C.length){const near=e=>Math.min(Math.abs(pos(e)-lo),Math.abs(pos(e)-hi)),s=[...C].sort((a,b)=>near(a)-near(b)),n=s[0];
+    const nearEdge=near(n)<=.2*L;
+    if(nearEdge){if(n.t!=NET){n.t=NET;n.t0=NET}const m=s.find(e=>e!==n);
+     if(m){if(m.t!=M3){m.t=M3;m.t0=M3}}else{const sd=Math.abs(pos(n)-lo)<Math.abs(pos(n)-hi)?1:-1;mk(M3,pos(n)+sd*L/3)}}
+    else{const m=n;if(m.t!=M3){m.t=M3;m.t0=M3}mk(NET,Math.abs(pos(m)-lo)<=Math.abs(pos(m)-hi)?lo:hi)}}
+   C.filter(e=>e.t=="draw:ligne").forEach(e=>{const i=els.indexOf(e);if(i>=0)els.splice(i,1)});
+  })})();
+ els.sort((a,b)=>a.img-b.img||a.ex-b.ex||(b.t=="draw:terrain")-(a.t=="draw:terrain")||a.id-b.id);
+ const cnt={};els.forEach(e=>{const k=e.ex+"|"+e.t;cnt[k]=(cnt[k]||0)+1;if(!e.label)e.label=TL[e.t]+" "+cnt[k]});
+ let tr=String(an&&an.transcript||"").trim();
+ if(manual){for(let i=els.length-1;i>=0;i--)if(!COURT.has(els[i].t))els.splice(i,1)}
+ else if(!els.length&&!tr)throw{code:"nothing"};
+ const unclear=(Array.isArray(an&&an.unclear)?an.unclear:[]).filter(Boolean).slice(0,3).map(String);
+ const isT=e=>COURT.has(e.t),held=els.filter(e=>!isT(e));let terrPhase=els.some(isT);
+ if(terrPhase){for(let i=els.length-1;i>=0;i--)if(!isT(els[i]))els.splice(i,1)}
+ let mode=terrPhase?"rev":(els.length||manual)?"pos":tr?"txt":"miss",idx=0,editing=false,np=null,adding=(manual&&!terrPhase)?{kind:"pt",p1:null,sug:true}:null,sel=null,selEnd=1,moveArm=false,confirming=false,pv=null,pending=null,vmsg="",showMap=false,ecat=0,ci=els.length?els[0].img:0,extra=$("txt").value.trim();
+ return new Promise(res=>{
+  const ov=$("ov"),$$=id=>ov.querySelector("#"+id),rv=()=>mode=="rev"||mode=="pos",curEl=()=>mode=="rev"?els[idx]:mode=="pos"?sel:null;
+  const fin=v=>{ov.classList.remove("idfs");ov.hidden=true;ov.onclick=ov.onchange=ov.oninput=ov.onkeydown=null;ov.innerHTML="";res(v)};
+  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),isAuto=(e,t0)=>new RegExp("^"+rx(TL[t0])+" \\d+$").test(e.label),autoLabel=e=>TL[e.t]+" "+(els.filter(x=>x!==e&&x.ex==e.ex&&x.t==e.t).length+1);
+  const setType=(e,tp)=>{e.t=tp;const d2=tp.startsWith("draw:");if(d2&&e.x2===null){e.x2=Math.min(1,e.x+.12);e.y2=e.y}else if(!d2){e.x2=null;e.y2=null}};
+  function learn(e){els.forEach(x=>{if(x===e||x.ok||x.t0!=e.t0)return;
+   if(e.t!=e.t0){if(x.t!=e.t){const a=isAuto(x,x.t);setType(x,e.t);x.pre=true;if(a)x.label=autoLabel(x)}}
+   else if(x.pre){const a=isAuto(x,x.t);setType(x,x.t0);x.pre=false;if(a)x.label=autoLabel(x)}})}
+  function renderEdit(){let d=$$("idedit");const c=curEl();
+   if(!(mode=="rev"&&editing&&c)){if(d)d.remove();return}
+   const keep=d?d.querySelector("#en"):null,nm=keep?keep.value:c.label;
+   if(!d){d=document.createElement("div");d.id="idedit";ov.querySelector(".dlg").appendChild(d)}
+   d.innerHTML=`<b>Corriger : ${esc(nm)}</b><div class="chips">${TG.map((g,i)=>`<button data-ec="${i}" class="${i==ecat?"on":""}">${g[0]}</button>`).join("")}</div><div class="tiles">${TG[ecat][1].map(([v,l])=>`<button data-ev="${v}" class="${v==c.t?"on":""}">${l}</button>`).join("")}</div><div class="side"><label>Nom<input id="en" value="${esc(c.label)}" maxlength="30"></label>`+(exs.length>1?`<label>Exercice<select id="ee">${exs.map((x,i)=>`<option value="${i}"${i==c.ex?" selected":""}>Exercice ${i+1}${x.title?" : "+esc(x.title):""}</option>`).join("")}</select></label>`:"")+`<div class="row"><button class="pri" data-a="fixok">Valider</button><button class="bad" data-a="del">Supprimer</button><button data-a="fixno">Annuler</button></div></div>`}
+  function applyEt(e,v){const auto=isAuto(e,e.t);setType(e,v);if(auto)e.label=autoLabel(e);const n=$$("en");if(n)n.value=e.label;scene()}
+  function voice(alts){const c=curEl();if(!c)return;let r=null;for(const a of alts){r=matchType(a);if(r)break}
+   if(!r){vmsg="Pas compris : « "+String(alts[0]||"").slice(0,30)+" ». Réessayez.";panel();return}
+   const auto=isAuto(c,c.t);setType(c,r.t);c.label=r.n?"Numéro "+r.n:(auto||!c.label?autoLabel(c):c.label);if(c.t!=c.t0)learn(c);vmsg="Compris : "+TL[r.t]+".";paint()}
+  function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=ov.querySelector('[data-a="mic"]');
+   if(!SR){vmsg="Micro indisponible ici : écrivez ou dictez au clavier dans le champ.";panel();const i=$$("vi");if(i)i.focus();return}
+   try{const r=new SR();r.lang="fr-FR";r.maxAlternatives=3;r.onresult=ev=>voice([...ev.results[0]].map(a=>a.transcript));
+    r.onerror=ev=>{vmsg=ev.error=="not-allowed"||ev.error=="service-not-allowed"?"Micro bloqué ici : écrivez ou dictez au clavier dans le champ.":"Rien entendu. Réessayez.";panel()};
+    r.onend=()=>{const x=ov.querySelector('[data-a="mic"]');if(x)x.textContent="🎤 Dire"};r.start();if(b)b.textContent="🎤 Écoute…"}
+   catch(e){vmsg="Micro indisponible ici : écrivez ou dictez au clavier dans le champ.";panel()}}
+  function geo(){const im=IMG[ci],H=100*im.h/im.w,c=curEl(),r=$$("idv").getBoundingClientRect(),asp=Math.max(.3,r.width/Math.max(1,r.height));
+   let box={x:0,y:0,w:100,h:H};
+   if(mode=="pos"){if(pv)box=pv}
+   else if(c){const X=v=>v*100,Y=v=>v*H,x1=X(c.x),y1=Y(c.y),x2=c.x2!==null?X(c.x2):x1,y2=c.x2!==null?Y(c.y2):y1,mx=(x1+x2)/2,my=(y1+y2)/2;
+    let w=Math.min(100,Math.max(34,(Math.abs(x2-x1)+16)*1.1,(Math.abs(y2-y1)+16)*1.1*asp)),h=w/asp;if(h>H){h=H;w=h*asp}
+    box={x:Math.max(0,Math.min(100-w,mx-w/2)),y:Math.max(0,Math.min(H-h,my-h/2)),w,h}}
+   return{im,H,box}}
+  function scene(){const{im,H,box}=geo(),X=v=>v*100,Y=v=>v*H,c=curEl(),u=box.w/100,MG="#ff2d95";
+   let s=`<defs><marker id="idah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${MG}"/></marker><marker id="idao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><image href="${im.url}" x="0" y="0" width="100" height="${H}" preserveAspectRatio="none"/>`;
+   if(c&&mode!="pos"&&c.x2===null){const cx=X(c.x),cy=Y(c.y),R=11*u;s+=`<path fill="rgba(0,0,0,.55)" fill-rule="evenodd" d="M${box.x} ${box.y}h${box.w}v${box.h}h${-box.w}Z M${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z"/>`}
+   els.filter(e=>e.img==ci&&e!==c).forEach(e=>{const col=e.tv?"#16a34a":mode=="pos"?"#e2e8f0":e.ok?"#16a34a":"#e2e8f0",rr=(rv()?1.8:2.2)*u,x1=X(e.x),y1=Y(e.y);
+    if(e.x2!==null){const x2=X(e.x2),y2=Y(e.y2);
+     if(e.t=="draw:zone"||e.t=="draw:terrain")s+=`<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" fill="none" stroke="${col}" stroke-width="${.7*u}" stroke-dasharray="${2*u} ${1.5*u}"/>`;
+     else s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${.8*u}"/>`}
+    else s+=`<circle cx="${x1}" cy="${y1}" r="${rr}" fill="${col}" stroke="#000" stroke-width="${.5*u}"/>`;
+    if(mode=="pos"&&e.x2!==null&&!e.tv)s+=`<circle cx="${x1}" cy="${y1}" r="${rr}" fill="${col}" stroke="#000" stroke-width="${.5*u}"/><circle cx="${X(e.x2)}" cy="${Y(e.y2)}" r="${rr}" fill="${col}" stroke="#000" stroke-width="${.5*u}"/>`});
+   if(c){const x1=X(c.x),y1=Y(c.y);let cx=x1,cy=y1;
+    if(c.x2!==null){const x2=X(c.x2),y2=Y(c.y2);cx=(x1+x2)/2;cy=(y1+y2)/2;
+     if(c.t=="draw:zone"||c.t=="draw:terrain")s+=`<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" fill="${MG}" fill-opacity=".2" stroke="#fff" stroke-width="${3.4*u}"/><rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" fill="none" stroke="${MG}" stroke-width="${1.8*u}" stroke-dasharray="${3*u} ${2*u}"/>`;
+     else{const ar=c.t=="draw:fleche"||c.t=="draw:ballonf",da=c.t=="draw:ballonf"?` stroke-dasharray="${3*u} ${2*u}"`:"";
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="${4.4*u}"${ar?' marker-end="url(#idao)"':""}/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${MG}" stroke-width="${2.2*u}"${da}${ar?' marker-end="url(#idah)"':""}/>`}
+     s+=`<circle cx="${x1}" cy="${y1}" r="${3*u}" fill="${MG}" stroke="#fff" stroke-width="${u}"/>`}
+    else s+=`<circle cx="${cx}" cy="${cy}" r="${4.5*u}" fill="${MG}" fill-opacity=".45" stroke="#fff" stroke-width="${1.2*u}"/><circle cx="${cx}" cy="${cy}" r="${8*u}" fill="none" stroke="#fff" stroke-width="${2.6*u}" stroke-dasharray="${2.4*u} ${1.6*u}"/><circle cx="${cx}" cy="${cy}" r="${8*u}" fill="none" stroke="${MG}" stroke-width="${1.2*u}" stroke-dasharray="${2.4*u} ${1.6*u}"/>`;
+    const up=(cy-box.y)>16*u,lb=esc(mode=="pos"?"Repère "+(els.indexOf(c)+1):c.label);
+    s+=`<text x="${Math.max(box.x+14*u,Math.min(box.x+box.w-14*u,cx))}" y="${up?cy-11*u:cy+15*u}" text-anchor="middle" font-size="${4.2*u}" font-weight="700" style="paint-order:stroke;stroke:#000;stroke-width:${1.2*u};fill:#fff">${lb}</text>`}
+   if(mode=="pos"&&c&&c.x2!==null){const a=selEnd==2?[c.x,c.y]:[c.x2,c.y2],b=selEnd==2?[c.x2,c.y2]:[c.x,c.y];s+=`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="${2*u}" fill="#fff" stroke="#000" stroke-width="${.5*u}"/><circle cx="${X(b[0])}" cy="${Y(b[1])}" r="${3*u}" fill="${MG}" stroke="#fff" stroke-width="${u}"/>`}
+   if(np)s+=`<circle cx="${X(np.x)}" cy="${Y(np.y)}" r="${4*u}" fill="none" stroke="#fff" stroke-width="${1.2*u}" stroke-dasharray="${2*u} ${1.4*u}"/>`;
+   $$("ids").setAttribute("viewBox",`${box.x} ${box.y} ${box.w} ${box.h}`);$$("ids").innerHTML=s;
+   const m=$$("idm");m.style.display=(mode=="rev"&&showMap)?"":"none";
+   if(mode=="rev"&&showMap){m.setAttribute("viewBox",`0 0 100 ${H}`);let q=`<image href="${im.url}" x="0" y="0" width="100" height="${H}" preserveAspectRatio="none"/>`;
+    if(c)q+=`<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="none" stroke="${MG}" stroke-width="2.4"/>`;m.innerHTML=q}}
+  function panel(){const p=$$("idp"),c=curEl();
+   if(mode=="miss"){p.innerHTML=np?`<b>Ajouter un élément ici</b>${catSel("nt","player:reception")}${itSel("nt","player:reception")}<div class="row"><button class="pri" data-a="addok">Ajouter</button><button data-a="addno">Annuler</button></div>`:`<span class="mut">Touchez la photo à l’endroit d’un élément oublié ou mal reconnu pour y placer un point. « Réanalyser avec mes points » relance l’analyse à partir de vos points ; sinon touchez « Continuer ».</span>`;return}
+   if(mode=="pos"){
+    const add=`<div class="row"><button data-a="addpt">+ Point</button><button data-a="addzone">+ Zone</button><button data-a="addline">+ Ligne</button></div>`,zm=`<div class="row"><button data-a="zin">Zoom +</button><button data-a="zout">Zoom −</button></div>`;
+    if(pending){p.innerHTML=`<p class="q">${pending.old?"Position déplacée.":"Point placé."} Touchez ailleurs pour corriger, ou validez.</p><div class="row"><button class="pri" data-a="pok">Valider</button><button data-a="pcancel">Annuler</button></div>`;return}
+    if(confirming){p.innerHTML=`<p class="q">Tous les éléments du dessin ont-ils un point, bien placé ?</p><div class="row"><button class="pri" data-a="confyes">Oui, passer à l’identification</button><button data-a="confno">Non, revenir aux points</button></div>`;return}
+    if(adding&&adding.sug){p.innerHTML=`<p class="q">Ajouter un autre élément ? Touchez la photo pour poser un point, ou choisissez :</p><div class="row"><button data-a="addzone">+ Zone</button><button data-a="addline">+ Ligne</button><button data-a="addcancel">Sélectionner un point</button><button class="pri" data-a="posdone">Terminé</button></div>`;return}
+    if(adding){const k=adding.kind;p.innerHTML=`<p class="q">${k=="pt"?"Touchez la photo à l’endroit du point.":adding.p1?(k=="zone"?"Touchez le coin opposé de la zone.":"Touchez l’arrivée de la ligne."):(k=="zone"?"Touchez un coin de la zone.":"Touchez le départ de la ligne.")}</p><div class="row"><button data-a="addcancel">Annuler l’ajout</button></div>`;return}
+    if(sel){p.innerHTML=`<p class="q">${moveArm?"Touchez la photo à la nouvelle position.":"Repère "+(els.indexOf(sel)+1)+" sélectionné."}</p><div class="row"><button class="pri" data-a="mv">${moveArm?"Annuler le déplacement":"Déplacer"}</button><button data-a="del">Supprimer</button><button data-a="unsel">Désélectionner</button></div>`;return}
+    p.innerHTML=`<p class="q">Touchez un point pour le déplacer ou le supprimer.</p><span class="mut">Pincez pour zoomer, glissez pour déplacer la vue.</span>${zm}${add}<div class="row"><button class="pri" data-a="posdone">Terminé</button></div>`;return}
+   if(!editing){p.innerHTML=`<p class="q">${c.drv?"Déduit du terrain : ":c.pre?"D’après votre correction précédente : ":""}${esc(c.label)}. ${c.t=="draw:terrain"?"Ce rectangle est bien le contour d’un terrain de volley ?":c.t=="draw:filet"?"Ce trait est bien le filet ?":c.t=="draw:ligne3m"?"Ce trait est bien une ligne des 3 m ?":c.t=="draw:zone"?"Est-ce une vraie zone de travail (et non le terrain) ?":"C’est correct ?"}</p><div class="row"><button class="pri" data-a="yes">Oui</button><button data-a="fix">Non, corriger</button></div><div class="row"><button data-a="mic">🎤 Dire</button><input id="vi" placeholder="ou écrire : cône, passeur…" aria-label="Nom de l’élément" style="flex:1;min-width:0"><button data-a="vok">OK</button></div><span class="mut">${esc(vmsg)||"Position pas juste ? Touchez la photo pour déplacer le point."}</span>`;return}
+   p.innerHTML=""}
+  function paint(){const c=curEl();if(c&&mode!="pos")ci=c.img;
+   $$("idc").textContent=mode=="pos"?els.filter(e=>!e.tv).length+" repère(s)":mode=="rev"?(terrPhase?idx+1:els.filter(e=>!e.tv).indexOf(els[idx])+1)+" / "+(terrPhase?els.length:els.filter(e=>!e.tv).length)+(IMG.length>1?" (image "+(ci+1)+"/"+IMG.length+")":""):els.length+" élément(s)"+(IMG.length>1?", image "+(ci+1)+"/"+IMG.length:"");
+   $$("idn").innerHTML=((mode=="miss"||mode=="pos")&&IMG.length>1?`<button data-a="pimg">Image précédente</button><button data-a="nimg">Image suivante</button>`:"")+(mode=="rev"?`<button data-a="map" aria-pressed="${showMap}" class="${showMap?"on":""}">Mini-carte</button>`:"");
+   const pb=ov.querySelector('[data-a="prev"]');if(pb)pb.disabled=idx==0;
+   const bb=ov.querySelector('[data-a="back"]');if(bb)bb.disabled=!els.length;
+   panel();renderEdit();scene()}
+  function build(){ov.hidden=false;
+   if(mode=="txt"){ov.classList.remove("idfs");
+    ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><b>Texte lu sur la photo</b><p class="mut">Aucun dessin repéré : voici le texte lu. Vérifiez-le et corrigez-le si besoin avant de générer.</p><div class="row">${IMG.map(m=>`<img src="${m.url}" alt="Photo" style="max-height:22vh;max-width:45%;object-fit:contain;border-radius:8px">`).join("")}</div><textarea id="cft" style="min-height:35vh;font-size:18px;line-height:1.5">${esc(tr)}</textarea>${unclear.length?`<p class="mut">Pas sûr : ${esc(unclear.join(" ; "))}</p>`:""}<div class="row"><button class="pri" data-a="next">Valider le texte</button><button data-a="no">Annuler</button></div></div>`;
+    try{$$("cft").focus()}catch(e){}return}
+   ov.classList.add("idfs");
+   ov.innerHTML=`<div class="dlg id" role="dialog" aria-modal="true"><div class="idtop"><b>${terrPhase&&mode=="rev"?"Vérifions le terrain":mode=="pos"?"1/2 · Vérifier les points repérés":mode=="rev"?"2/2 · Qu’est-ce que c’est ?":"Il manque quelque chose ?"}</b><span class="mut" id="idc"></span></div><div class="row" id="idn"></div><div class="idv" id="idv"><svg id="ids" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Zoom sur l’élément repéré"></svg><svg id="idm" class="idm" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div><div class="idside"><div class="idp" id="idp"></div>`+
+   (mode=="miss"?`${tr||!els.length?`<label>Texte lu<textarea id="cft">${esc(tr)}</textarea></label>`:""}${unclear.length?`<p class="mut">Pas sûr : ${esc(unclear.join(" ; "))}</p>`:""}`:"")+
+   `<div class="row bot">${mode=="pos"?``:mode=="rev"?`<button data-a="prev">Précédent</button><button data-a="rest">Valider tout le reste</button>`:`<button class="pri" data-a="next">Continuer</button><button data-a="rean">Réanalyser avec mes points</button><button data-a="back">Revoir les éléments</button>`}<button data-a="no">Annuler</button></div></div></div>`;
+   const PT=new Map();let pinch=null;
+   const sp=ev=>new DOMPoint(ev.clientX,ev.clientY).matrixTransform($$("ids").getScreenCTM().inverse());
+   const Hh=()=>100*IMG[ci].h/IMG[ci].w,gpv=()=>pv||(pv={x:0,y:0,w:100,h:Hh()});
+   const clampPv=()=>{pv.w=Math.max(12,Math.min(100,pv.w));pv.h=pv.w*Hh()/100;pv.x=Math.max(0,Math.min(100-pv.w,pv.x));pv.y=Math.max(0,Math.min(Hh()-pv.h,pv.y))};
+   const zoomAt=(f,px,py)=>{const v=gpv();v.x=px-(px-v.x)*f;v.y=py-(py-v.y)*f;v.w*=f;clampPv()};
+   const addAt=q=>{if(adding.kind=="pt"||adding.p1){const k=adding.kind,two=k!="pt",ty=k=="pt"?"mat:cone":k=="zone"?"draw:zone":"draw:ligne",c0=sel||els[els.length-1],e={id:k0++,ex:c0?c0.ex:0,img:ci,t:ty,label:"",x:two?adding.p1.x:q.x,y:two?adding.p1.y:q.y,x2:two?q.x:null,y2:two?q.y:null,ok:false,pre:false,t0:ty};
+     e.label=autoLabel(e);els.push(e);els.sort((a,b)=>a.img-b.img||a.ex-b.ex||(b.t=="draw:terrain")-(a.t=="draw:terrain")||a.id-b.id);sel=e;selEnd=two?2:1;adding=null;np=null;pending={e,old:null};paint()}
+    else{adding.p1=q;np=q;paint()}};
+   const tapPos=ev=>{const p=sp(ev),H=Hh(),q={x:Math.max(0,Math.min(1,p.x/100)),y:Math.max(0,Math.min(1,p.y/H))};
+    if(confirming)return;
+    if(adding){addAt(q);return}
+    if(pending){const e=pending.e;if(selEnd==2&&e.x2!==null){e.x2=q.x;e.y2=q.y}else{e.x=q.x;e.y=q.y}paint();return}
+    if(moveArm&&sel){pending={e:sel,old:{x:sel.x,y:sel.y,x2:sel.x2,y2:sel.y2}};if(selEnd==2){sel.x2=q.x;sel.y2=q.y}else{sel.x=q.x;sel.y=q.y}moveArm=false;paint();return}
+    const u=(pv?pv.w:100)/100,R=9*u;let best=null,bd=R;
+    els.filter(e=>e.img==ci&&!e.tv).forEach(e=>{const h=[[e.x,e.y,1]];if(e.x2!==null)h.push([e.x2,e.y2,2]);h.forEach(([x,y,n])=>{const d=Math.hypot(x*100-p.x,y*H-p.y);if(d<bd){bd=d;best={e,n}}})});
+    if(best){sel=best.e;selEnd=best.n}else sel=null;moveArm=false;paint()};
+   $$("ids").onpointerdown=ev=>{
+    if(mode=="pos"){try{ev.currentTarget.setPointerCapture(ev.pointerId)}catch(e){}
+     PT.set(ev.pointerId,{x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,moved:false});
+     if(PT.size==2){const a=[...PT.values()];a.forEach(v=>v.moved=true);pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+     return}
+    const s=ev.currentTarget,p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(s.getScreenCTM().inverse()),H=100*IMG[ci].h/IMG[ci].w,q={x:Math.max(0,Math.min(1,p.x/100)),y:Math.max(0,Math.min(1,p.y/H))};
+    if(mode=="miss"){np=q;paint();return}
+    const c=curEl();if(!c)return;
+    if(c.x2===null){c.x=q.x;c.y=q.y}else{const d1=Math.hypot(c.x-q.x,c.y-q.y),d2=Math.hypot(c.x2-q.x,c.y2-q.y);if(d1<=d2){c.x=q.x;c.y=q.y}else{c.x2=q.x;c.y2=q.y}}
+    paint()};
+   $$("ids").onpointermove=ev=>{if(mode!="pos")return;const v=PT.get(ev.pointerId);if(!v)return;
+    const b=gpv();
+    if(PT.size==2){const o=[...PT.entries()].find(([k])=>k!=ev.pointerId)[1];v.x=ev.clientX;v.y=ev.clientY;
+     const d=Math.hypot(v.x-o.x,v.y-o.y);if(pinch&&d>0){const mid=sp({clientX:(v.x+o.x)/2,clientY:(v.y+o.y)/2});zoomAt(pinch/d,mid.x,mid.y);pinch=d;paint()}return}
+    if(!v.moved&&Math.hypot(ev.clientX-v.x0,ev.clientY-v.y0)<8)return;
+    v.moved=true;{const a0=sp({clientX:v.x,clientY:v.y}),a1=sp(ev);b.x+=a0.x-a1.x;b.y+=a0.y-a1.y}v.x=ev.clientX;v.y=ev.clientY;clampPv();paint()};
+   const up=ev=>{if(mode!="pos")return;const v=PT.get(ev.pointerId);PT.delete(ev.pointerId);if(PT.size<2)pinch=null;if(v&&!v.moved&&PT.size==0&&ev.type=="pointerup")tapPos(ev)};
+   $$("ids").onpointerup=up;$$("ids").onpointercancel=up;
+   $$("ids").zin=()=>{const b=gpv();zoomAt(.6,b.x+b.w/2,b.y+b.h/2);paint()};$$("ids").zout=()=>{const b=gpv();zoomAt(1/.6,b.x+b.w/2,b.y+b.h/2);paint()};
+   paint()}
+  function endPhase(){if(terrPhase){terrPhase=false;els.forEach(e=>e.tv=true);held.forEach(e=>els.push(e));els.sort((a,b)=>a.img-b.img||a.ex-b.ex||a.id-b.id);held.length=0;editing=false;np=null;adding=manual?{kind:"pt",p1:null,sug:true}:null;sel=null;moveArm=false;confirming=false;idx=0;mode="pos";build();return}
+  editing=false;np=null;adding=null;sel=null;moveArm=false;confirming=false;idx=0;if(mode=="pos"&&els.length){mode="rev";while(idx<els.length&&els[idx].tv)idx++;if(idx>=els.length)mode="miss"}else mode="miss";build()}
+  function advance(){editing=false;idx++;if(mode=="rev"&&!terrPhase)while(idx<els.length&&els[idx].tv)idx++;if(idx>=els.length)endPhase();else paint()}
+  ov.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const a=b.dataset.a,c=curEl();
+   if(a=="no")return fin(null);
+   if(a=="pimg"){ci=(ci+IMG.length-1)%IMG.length;np=null;pv=null;sel=null;paint();return}
+   if(a=="nimg"){ci=(ci+1)%IMG.length;np=null;pv=null;sel=null;paint();return}
+   if(a=="map"){showMap=!showMap;paint();return}
+   if(b.dataset.ec!=null&&c){ecat=+b.dataset.ec;renderEdit();return}
+   if(b.dataset.ev&&c){const nm=$$("en");if(nm&&nm.value&&nm.value!=c.label)c.label=nm.value;applyEt(c,b.dataset.ev);renderEdit();return}
+   if(a=="mic"&&c){mic();return}
+   if(a=="vok"&&c){const i=$$("vi");voice([i?i.value:""]);return}
+   if(a=="yes"&&c){c.ok=true;c.pre=false;vmsg="";advance();return}
+   if(a=="fix"&&c){c.tPrev=c.t;c.snap={t:c.t,label:c.label,ex:c.ex,x:c.x,y:c.y,x2:c.x2,y2:c.y2};ecat=Math.max(0,TG.findIndex(g=>g[1].some(x=>x[0]==c.t)));editing=true;paint();return}
+   if(a=="fixno"&&c){if(c.snap)Object.assign(c,c.snap);editing=false;paint();return}
+   if(a=="fixok"&&c){c.ok=true;c.pre=false;if(c.t!=c.tPrev)learn(c);advance();return}
+   if(a=="rest"){if(terrPhase){endPhase();return}els.forEach(e=>e.ok=true);mode="miss";np=null;build();return}
+   if(mode=="pos"){
+    if(a=="pok"&&pending){pending=null;sel=null;if(manual)adding={kind:"pt",p1:null,sug:true};paint();return}
+    if(a=="pcancel"&&pending){const e=pending.e;if(pending.old)Object.assign(e,pending.old);else{els.splice(els.indexOf(e),1);if(manual)adding={kind:"pt",p1:null,sug:true}}pending=null;sel=null;paint();return}
+    if(a=="mv"){moveArm=!moveArm;paint();return}
+    if(a=="unsel"){sel=null;moveArm=false;paint();return}
+    if(a=="del"&&sel){els.splice(els.indexOf(sel),1);sel=null;moveArm=false;paint();return}
+    if(a=="zin"||a=="zout"){$$("ids")[a]();return}
+    if(a=="posdone"){confirming=true;paint();return}
+    if(a=="confno"){confirming=false;paint();return}
+    if(a=="confyes"){if(!els.length){mode="miss";np=null;build()}else endPhase();return}
+   }
+   if(a=="addpt"||a=="addzone"||a=="addline"){adding={kind:a=="addpt"?"pt":a=="addzone"?"zone":"line",p1:null};np=null;paint();return}
+   if(a=="addcancel"){adding=null;np=null;paint();return}
+   if(a=="del"&&c){els.splice(idx,1);editing=false;if(idx>=els.length)endPhase();else paint();return}
+   if(a=="prev"){if(idx>0){idx--;editing=false;paint()}return}
+   if(a=="rean"){if(els.length)fin({redo:els.map(e=>({...e}))});return}
+   if(a=="back"){if(els.length){mode="rev";idx=els.length-1;editing=false;build()}return}
+   if(a=="addok"){const tp=$$("nt").value,d2=tp.startsWith("draw:"),e={id:k0++,ex:0,img:ci,t:tp,label:"",x:np.x,y:np.y,x2:d2?Math.min(1,np.x+.12):null,y2:d2?np.y:null,ok:true,pre:false,t0:tp};e.label=autoLabel(e);els.push(e);np=null;paint();return}
+   if(a=="addno"){np=null;paint();return}
+   if(a=="next"){const f=$$("cft");if(f)tr=f.value.trim();if(!els.length&&!tr){const ic=$$("idc");if(ic)ic.textContent="Ajoutez au moins un élément.";else{const f2=$$("cft");if(f2)f2.placeholder="Le texte ne peut pas être vide."}return}
+    if(PROMPTED)return fin({transcript:tr,exercises:exs,elements:els.map(e=>({...e})),extra});
+    ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><b>Ajouter une consigne avant de générer ?</b><p class="mut">Facultatif. Précisez ce qui ne se voit pas sur la photo : règles de l’exercice, rotations, rôles, matériel particulier.</p><textarea id="ptx" style="min-height:140px" placeholder="Ex. : le passeur pénètre entre les postes 2 et 3">${esc(extra)}</textarea><div class="row"><button class="pri" data-a="gowith">Générer avec cette consigne</button><button data-a="gowo">Générer sans consigne</button></div><div class="row"><button data-a="back2">Retour</button><button data-a="no">Annuler</button></div></div>`;return}
+   if(a=="back2"){const f=$$("ptx");if(f)extra=f.value.trim();mode=els.length?"miss":"txt";np=null;build();return}
+   if(a=="gowith"||a=="gowo"){const f=$$("ptx");if(f)extra=f.value.trim();fin({transcript:tr,exercises:exs,elements:els.map(e=>({...e})),extra:a=="gowith"?extra:""})}};
+  ov.onchange=ev=>{const t=ev.target,e=curEl();
+   if(t.id=="etc"&&e){const it=$$("et");it.innerHTML=TG[+t.value][1].map(([v,l])=>`<option value="${v}">${l}</option>`).join("");applyEt(e,it.value)}
+   else if(t.id=="ntc"){$$("nt").innerHTML=TG[+t.value][1].map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}
+   else if(t.id=="et"&&e)applyEt(e,t.value)
+   else if(t.id=="ee"&&e){const auto=isAuto(e,e.t);e.ex=+t.value;if(auto){e.label=autoLabel(e);const n=$$("en");if(n)n.value=e.label}}};
+  ov.onkeydown=ev=>{if(ev.key=="Enter"&&ev.target.id=="vi"){ev.preventDefault();const c=curEl();if(c)voice([ev.target.value])}};
+  ov.oninput=ev=>{const t=ev.target,e=curEl();if(t.id=="en"&&e){e.label=t.value;scene()}};
+  build()})}
+function descEl(e){const r=v=>Math.round(v*100)/100;return"- "+e.label+" ["+e.t+"]"+(IMG.length>1?" (image "+(e.img+1)+")":"")+(e.x2!==null?" de ("+r(e.x)+", "+r(e.y)+") vers ("+r(e.x2)+", "+r(e.y2)+")":" en ("+r(e.x)+", "+r(e.y)+")")}
+async function askAI(text,ans,conf){
+ const sample=await getSample();
+ let p=AIRULES;
+ NOTXT=!!(conf&&!conf.extra&&conf.elements&&conf.elements.some(x=>!COURT.has(x.t)));
+ if(conf){p+="\n\nSource : image(s) jointe(s). L’entraîneur a vérifié chaque élément ci-dessous ; [k:t] = valeurs des champs k et t du JSON. Les éléments [draw:filet] (le filet) et [draw:ligne3m] (lignes à 3 m du filet) calibrent le terrain : le filet sépare les deux côtés (x = 9 m dans ton repère) et si le terrain est un demi-terrain (une seule ligne des 3 m), le filet est le côté du rectangle le plus proche de cette ligne ; chaque joueur ou objet doit rester du MÊME côté du filet que sur le dessin, sans jamais traverser le filet ; entre le filet et la ligne des 3 m = zone avant (x de 6 à 12 m), au-delà = zone arrière. Le terrain peut être tourné sur la photo : raisonne par rapport au filet. Les éléments [draw:terrain] donnent les limites du terrain : tout élément situé hors de ce rectangle est hors terrain (service derrière la ligne de fond, joueurs en attente) et ne doit pas être placé dans le terrain. Cette liste prévaut sur l’image : n’ajoute pas d’autres joueurs ni d’autre matériel (tu peux ajouter les numéros d’étape et la légende). Les positions sont relatives à l’image (x de 0 à 1 de gauche à droite, y de 0 à 1 de haut en bas) : sers-t’en pour placer chaque élément au bon endroit sur le terrain, en respectant les règles ci-dessus.\n";
+  if(conf.transcript&&!NOTXT)p+="\nTexte lu sur l’image :\n"+conf.transcript+"\n";
+  conf.exercises.forEach((e,i)=>{const L=conf.elements.filter(x=>x.ex==i);p+="\nExercice "+(i+1)+(e.title&&!NOTXT?" ("+e.title+")":"")+", éléments vérifiés :\n"+(L.map(descEl).join("\n")||"- (aucun schéma lisible : appuie-toi sur le texte)")});
+  p+=NOTXT?"\n\nIMPORTANT : ne rédige AUCUN texte. Pour chaque exercice : objective = \"\", description = \"\", legend = [] (liste vide) ; seul le placement des éléments compte. title = \"\".":"\n\nobjective, description et legend : uniquement à partir du texte lu et de la consigne ci-dessus, sans rien inventer.";
+  if(conf.exercises.length>1)p+="\n\nIl y a "+conf.exercises.length+" exercices : réponds avec le format \"exercises\" (règle 5 bis), dans cet ordre.";
+  if(conf.extra)p+="\n\nConsigne de l’entraîneur :\n"+conf.extra}
+ else if(text)p+="\n\nDescription de l’exercice :\n"+text;
+ if(ans.length)p+="\n\nRéponses de l’entraîneur :\n"+ans.map(a=>"- "+a.q+" → "+a.a).join("\n");
+ const o=conf&&IMG.length?await imgOpts(sample):{modelTier:"default"};
+ return sample.json(p,o)}
+function mapP(x,y,m){const W=m=="half"?296:512,c=(v,mx)=>Math.max(6,Math.min(mx-6,v));
+ return m=="half"?{x:c(40+(9-y)*24,W),y:c(40+(x-9)*24,296)}:{x:c(40+x*24,W),y:c(40+y*24,296)}}
+function aiMsg(t){$("aimsg").textContent=t}
+function errTxt(e){const c=e&&e.code;
+ if(c=="gem_busy")return"Gemini est surchargé en ce moment (erreur temporaire de Google). Réessayez dans une minute.";
+ if(c=="no_key")return"Gemini : entrez d’abord votre clé gratuite (bouton « IA »).";
+ if(c=="bad_key")return"Clé Gemini refusée. Vérifiez-la dans le bouton « IA ».";
+ if(c=="network")return"Gemini est injoignable depuis cette page (réseau ou blocage). Repassez sur Claude.";
+ if(c=="gem_err")return"Gemini a refusé la demande"+(e.detail?" : "+String(e.detail).slice(0,120):"")+".";
+ if(["unavailable","not_declared","sampling_disabled","capability_disabled","capability_removed"].includes(c))return"La génération IA n’est pas disponible ici. Vous pouvez charger l’exemple.";
+ if(c=="not_granted")return"Autorisation refusée : la génération IA est désactivée.";
+ if(c=="nothing")return"Aucun schéma reconnu sur l’image. Essayez une photo plus nette ou décrivez l’exercice par écrit.";
+ if(c=="images_unavailable")return"Les photos ne sont pas acceptées ici. Décrivez l’exercice par écrit.";
+ if(c=="image_rejected")return"Image refusée. Essayez une autre photo.";
+ if(c=="rate_limited")return"Quota ou nombre de demandes atteint. Réessayez plus tard.";
+ if(c=="invalid_json"||c=="bad")return"Réponse de l’IA inutilisable. Reformulez ou réessayez.";
+ return"La génération a échoué. Réessayez."}
+function ask(qs){qs=qs.filter(q=>q&&q.text&&Array.isArray(q.options)&&q.options.length>1).slice(0,2);
+ return new Promise(res=>{if(!qs.length){res([]);return}
+  const ov=$("ov"),pick=qs.map(()=>0);
+  const render=()=>{ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><b>Une précision avant de dessiner</b>`+qs.map((q,i)=>`<p>${esc(q.text)}</p><div class="row">${q.options.slice(0,4).map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${pick[i]==j?"on":""}">${esc(o)}</button>`).join("")}</div>`).join("")+`<div class="row"><button class="pri" data-ok="1">Valider</button><button data-no="1">Annuler</button></div></div>`};
+  ov.hidden=false;render();
+  ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.dataset.q!=null){pick[+b.dataset.q]=+b.dataset.o;render()}
+   else{ov.hidden=true;ov.onclick=null;res(b.dataset.ok?qs.map((q,i)=>({q:q.text,a:String(q.options[pick[i]])})):null)}}})}
+let NOTXT=false;
+function conv(o){
+ if(!o||!Array.isArray(o.items))throw{code:"bad"};
+ const mode=o.mode=="half"?"half":"full",ok=(...v)=>v.every(a=>a!==null&&a!==""&&Number.isFinite(+a)),items=[];let id=1;
+ o.items.forEach(a=>{if(!a)return;
+  if(a.k=="player"&&R[a.t]&&ok(a.x,a.y)){const p=mapP(+a.x,+a.y,mode);items.push({id:id++,k:"player",t:a.t,x:p.x,y:p.y,l:String(a.l||R[a.t][1]).slice(0,3)})}
+  else if(a.k=="mat"&&M[a.t]&&ok(a.x,a.y)){const p=mapP(+a.x,+a.y,mode);items.push({id:id++,k:"mat",t:a.t,x:p.x,y:p.y,r:(ok(a.r)?+a.r:0)+(mode=="half"?90:0),s:ok(a.s)?Math.max(.4,Math.min(4,+a.s)):1})}
+  else if(a.k=="num"&&ok(a.x,a.y)){const p=mapP(+a.x,+a.y,mode);items.push({id:id++,k:"num",t:"num",x:p.x,y:p.y,l:String(a.l||"").slice(0,2)||"1"})}
+  else if(a.k=="draw"&&D[a.t]&&ok(a.x1,a.y1,a.x2,a.y2)){const p=mapP(+a.x1,+a.y1,mode),q=mapP(+a.x2,+a.y2,mode);items.push({id:id++,k:"draw",t:a.t,x1:p.x,y1:p.y,x2:q.x,y2:q.y,n:a.n?String(a.n).slice(0,2):""})}});
+ if(!items.length)throw{code:"bad"};
+ if(NOTXT)return{mode,items,title:"",obj:"",desc:"",leg:"",link:false};
+ return{mode,items,title:String(o.title||"").slice(0,80),obj:String(o.objective||""),desc:String(o.description||""),leg:Array.isArray(o.legend)?o.legend.map((t,i)=>(i+1)+". "+String(t)).join("\n"):"",link:false}}
+function put1(e){snap();Object.assign(S,{mode:e.mode,items:e.items,sel:null,title:e.title,obj:e.obj,desc:e.desc,leg:e.leg,adv:null});nid=e.items.length+1;V=null;sync()}
+function apply(o){put1(conv(o))}
+function single(e){if(SS.cur<0)addEx();put1(e);showEx();aiMsg("Schéma généré.")}
+function applyOut(out){
+ if(out&&Array.isArray(out.exercises)){
+  const list=out.exercises.slice(0,6).map(x=>{try{const e=conv(x);e.link=x.linkPrevious===true;return e}catch(_){return null}}).filter(Boolean);
+  if(!list.length)throw{code:"bad"};
+  if(list.length==1){single(list[0]);return}
+  closeEd();
+  if(!SS.name&&out.sessionTitle)SS.name=String(out.sessionTitle).slice(0,80);
+  const first=SS.ex.length;
+  list.forEach((e,i)=>{if(!e.title)e.title="Exercice "+(first+i+1);e.link=first+i>0&&e.link;SS.ex.push(e)});
+  SS.page=first;view="ex";render();scrollEd();aiMsg(list.length+" exercices créés. Parcourez-les avec ‹ et ›, touchez « Modifier » pour ajuster.");return}
+ single(conv(out))}
+let busy=false;
+const CR={n:8,q4:0,q2:0,qp:0,ql:0,qc:0,qa:0,crit:[],assist:false,level:"",acc:[],step:0};
+const LEVELS=["Débutant","Intermédiaire","Expert"];
+const CRIT=["Service","Réception","Passe","Attaque","Défense","Bloc","Relance","Jeux"];
+const CRL=[["q4","Joueurs poste 4"],["q2","Joueurs poste 2"],["qp","Passeurs"],["ql","Libéros"],["qc","Centraux"],["qa","Attaquants poste 4 + poste 2"]];
+function critText(){const L=CRL.filter(([k])=>CR[k]>0).map(([k,l])=>l.toLowerCase()+" : "+CR[k]);
+ return "Crée un exercice de volley-ball d’entraînement selon ces critères. Ne pose aucune question : fais des choix raisonnables.\n"+
+ "- Nombre total de joueurs : "+CR.n+" (les places ne sont pas imposées : place-les comme l’exercice le demande).\n"+
+ "- Répartition par poste : "+(L.length?L.join(" ; ")+". Les autres joueurs sont des joueurs libres. Poste 4 et poste 2 : attaquants de ces postes (lettre A4 ou A2), centraux : player:central, passeurs : player:passeur, libéros : player:libero.":"aucune contrainte, répartis-les comme il convient.")+"\n"+
+ (CR.level?"- Niveau des participants : "+CR.level.toLowerCase()+" (adapte la difficulté, le rythme, la précision demandée et les consignes à ce niveau).\n":"")+
+ "- Compétences à travailler : "+(CR.crit.length?CR.crit.map(x=>x.toLowerCase()).join(", "):"à toi de choisir")+".\n"+
+ "- Accessoires (matériel) : "+(CR.acc.includes("none")?"aucun accessoire autre que les ballons.":CR.acc.length?"utilise ces accessoires, avec les types entre parenthèses : "+CR.acc.map(k=>M[k]+" ("+k+")").join(", ")+" (tu peux n’en utiliser que certains si l’exercice l’exige, sans en ajouter d’autres).":"à toi de choisir, seulement s’ils sont utiles à l’exercice (facultatif).")+"\n"+
+ "- Assistants : "+(CR.assist?"certains joueurs peuvent servir d’assistants (lancer le ballon, récupérer les ballons) : décide toi-même combien (0 à "+Math.max(0,CR.n-1)+"), figure-les avec les types lanceur et recuperateur, et indique dans la description combien d’assistants tu as retenus et leur rôle.":"aucun assistant : tous les joueurs participent au jeu.")}
+function critForm(err){const ov=$("ov");ov.hidden=false;const st=CR.step||0,N=3;
+ const chip=(a,v,on,l)=>`<button data-${a}="${v}" class="${on?"on":""}" aria-pressed="${on}">${l}</button>`;
+ let body="";
+ if(st==0)body=`<div class="stp one"><span>Nombre de joueurs (places libres)</span><button data-s="n" data-d="-1">−</button><b>${CR.n}</b><button data-s="n" data-d="1">+</button></div>
+ <p class="mut">Répartition (0 = non précisé)</p>
+ <div class="sgrid">${CRL.map(([k,l])=>`<div class="stp"><span>${({q4:"Poste 4",q2:"Poste 2",qp:"Passeurs",ql:"Libéros",qc:"Centraux",qa:"Att. poste 4 + 2"})[k]}</span><button data-s="${k}" data-d="-1">−</button><b>${CR[k]}</b><button data-s="${k}" data-d="1">+</button></div>`).join("")}</div>`;
+ else if(st==1)body=`<p class="mut">Niveau des participants</p><div class="chips">${LEVELS.map(c=>chip("l",c,CR.level==c,c)).join("")}</div>
+ <p class="mut">Compétences à travailler</p><div class="chips">${CRIT.map(c=>chip("c",c,CR.crit.includes(c),c)).join("")}</div>`;
+ else body=`<p class="mut">Assistants</p><div class="chips">${chip("as",1,CR.assist,CR.assist?"Assistants : oui (quantité choisie par l’IA)":"Assistants : non")}</div>
+ <p class="mut">Accessoires (facultatif)</p><div class="chips">${chip("ac","none",CR.acc.includes("none"),"Aucun")}${Object.keys(M).map(k=>chip("ac",k,CR.acc.includes(k),M[k])).join("")}</div>`;
+ ov.innerHTML=`<div class="dlg cf" role="dialog" aria-modal="true"><b>Générer un exercice par critères <span class="mut">(${st+1}/${N})</span></b>
+ <div class="cfb">${body}</div>
+ ${err?`<p class="bad">${esc(err)}</p>`:""}
+ <div class="row">${st>0?`<button data-a="prev">Précédent</button>`:`<button data-a="no">Annuler</button>`}${st<N-1?`<button class="pri" data-a="next">Suivant</button>`:`<button class="pri" data-a="go">Générer l’exercice</button>`}</div></div>`;
+ ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s){const k=b.dataset.s;CR[k]=Math.max(k=="n"?1:0,Math.min(40,CR[k]+(+b.dataset.d)));critForm();return}
+  if(b.dataset.l){CR.level=CR.level==b.dataset.l?"":b.dataset.l;critForm();return}
+  if(b.dataset.c){const i=CR.crit.indexOf(b.dataset.c);if(i<0)CR.crit.push(b.dataset.c);else CR.crit.splice(i,1);critForm();return}
+  if(b.dataset.ac){const k=b.dataset.ac,i=CR.acc.indexOf(k);if(i>=0)CR.acc.splice(i,1);else{if(k=="none")CR.acc=[];else CR.acc=CR.acc.filter(x=>x!="none");CR.acc.push(k)}critForm();return}
+  if(b.dataset.as){CR.assist=!CR.assist;critForm();return}
+  if(b.dataset.a=="next"){CR.step=st+1;critForm();return}
+  if(b.dataset.a=="prev"){CR.step=st-1;critForm();return}
+  if(b.dataset.a=="go"){const sum=CRL.reduce((s,[k])=>k=="qa"?s:s+CR[k],0)+CR.qa;if(sum>CR.n){CR.step=0;critForm("La somme des postes ("+sum+") dépasse le nombre de joueurs ("+CR.n+").");return}
+   ov.hidden=true;ov.onclick=null;ov.innerHTML="";critGen(critText());return}
+  ov.hidden=true;ov.onclick=null;ov.innerHTML=""}}
+async function critGen(text){if(busy)return;busy=true;genState();let ans=[];
+ try{for(let r=0;r<2;r++){showLd("Création de l’exercice… (jusqu’à une minute)");let out;try{out=await askAI(text,ans,null)}finally{hideLd()}
+   if(r<1&&out&&Array.isArray(out.questions)&&out.questions.length){ans=await ask(out.questions);if(!ans){aiMsg("Génération annulée.");return}continue}
+   applyOut(out);return}}
+ catch(e){aiMsg(errTxt(e))}finally{hideLd();busy=false;genState()}}
+$("crit").onclick=()=>{CR.step=0;critForm()};
+function regen(){if(busy)return;const ov=$("ov");ov.hidden=false;
+ const cur=[S.desc,S.leg].map(x=>String(x||"").trim()).filter(Boolean).join("\n");
+ ov.innerHTML=`<div class="dlg big" role="dialog" aria-modal="true"><b>Décrire l’exercice à réaliser</b><textarea id="bgt" placeholder="Ex. : 3 joueurs en réception, le passeur se place entre les postes 2 et 3, le coach lance depuis l’autre côté du filet…">${esc(cur)}</textarea><div class="row"><button class="pri" data-a="ok">Valider</button><button data-a="no">Annuler</button></div></div>`;
+ const ta=ov.querySelector("#bgt");try{ta.focus()}catch(e){}
+ ov.onclick=e=>{const bt=e.target.closest("button");if(!bt)return;const v=ta.value.trim();
+  if(bt.dataset.a=="ok"&&!v){msg("Décrivez d’abord l’exercice.");return}
+  ov.hidden=true;ov.onclick=null;ov.innerHTML="";if(bt.dataset.a=="ok")doRegen(v)}}
+async function doRegen(txt){if(busy)return;NOTXT=false;
+ busy=true;genState();showLd("Mise à jour du schéma et de la fiche… (jusqu’à une minute)");
+ try{const s=await getSample();
+  const p=AIRULES+"\n\nSchéma actuel de l’exercice (point de départ à corriger et compléter selon la description ; garde ce qui est cohérent) :\n"+exSummary(S)+"\n\nDescription de l’entraîneur :\n"+txt+"\n\nRéponds avec UN seul exercice (format simple), sans poser de question. Mets le schéma à jour et rédige une fiche claire et courte : title, objective, description et legend (une ligne par numéro du schéma), uniquement à partir de la description de l’entraîneur, sans rien inventer.";
+  const e2=conv(await s.json(p,{modelTier:"default"}));
+  if(!String(e2.title||"").trim()||e2.title=="Sans titre")e2.title=S.title||"";
+  if(!String(e2.desc||"").trim())e2.desc=txt;
+  put1(e2);msg("Schéma et fiche mis à jour.")}
+ catch(err){msg(errTxt(err))}finally{hideLd();busy=false;genState()}}
+$("regb").onclick=regen;
+async function gen(){
+ const text=$("txt").value.trim();if(!text&&!IMG.length){aiMsg("Décrivez l’exercice ou ajoutez une photo.");return}
+ if(busy)return;busy=true;genState();let ans=[],conf=null;
+ try{
+  if(IMG.length){aiMsg("Analyse de l’image…");let hints=null;
+   for(;;){showLd(hints?"Nouvelle analyse à partir de vos points…":"Analyse de l’image en cours…");let an;try{an=await analyse(hints,METHOD=="manual")}finally{hideLd()}
+    conf=await identify(an,METHOD=="manual"&&!hints);if(conf&&conf.redo){hints=conf.redo;continue}break}
+   if(!conf){aiMsg("Génération annulée.");return}}
+  for(let r=0;r<2;r++){
+   aiMsg("Génération en cours… (jusqu’à une minute pour plusieurs exercices)");
+   showLd("Création du schéma en cours… (jusqu’à une minute)");let out;try{out=await askAI(conf?"":text,ans,conf)}finally{hideLd()}
+   if(r<1&&out&&Array.isArray(out.questions)&&out.questions.length){ans=await ask(out.questions);if(!ans){aiMsg("Génération annulée.");return}continue}
+   applyOut(out);clearInputs();return}
+ }catch(e){aiMsg(errTxt(e))}finally{hideLd();fsExit();PROMPTED=false;METHOD="auto";busy=false;genState()}
+}
+$("txt").addEventListener("input",genState);genState();
+$("ti").oninput=e=>{S.title=e.target.value.replace(/\s*\n\s*/g," ")};$("ob").oninput=e=>{S.obj=e.target.value;updAdv()};$("de").oninput=e=>{S.desc=e.target.value;updAdv()};$("lg").oninput=e=>{S.leg=e.target.value;updAdv()};
+
+function bigText(id,title){const src=$(id),ov=$("ov");ov.hidden=false;
+ ov.innerHTML=`<div class="dlg big" role="dialog" aria-modal="true"><b>${esc(title)}</b><textarea id="bgt" placeholder="${esc(src.placeholder||"")}">${esc(src.value)}</textarea><div class="row"><button class="pri" data-a="ok">Valider</button><button data-a="no">Annuler</button></div></div>`;
+ const ta=ov.querySelector("#bgt");try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}
+ ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a=="ok"){src.value=ta.value;src.dispatchEvent(new Event("input",{bubbles:true}))}ov.hidden=true;ov.onclick=null;ov.innerHTML=""}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-big]");if(b)bigText(b.dataset.big,b.dataset.t)});
+let mt;function msg(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>{e.hidden=true},2800)}
+$("aib").onclick=aiForm;aiBtn();
+$("th").onclick=()=>{const d=document.documentElement,dark=d.dataset.theme=="dark";d.dataset.theme=dark?"light":"dark"};
+/* --- Plein écran --- */
+const IC={p:`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2563eb" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">J</text></svg>`,
+ m:`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon points="12,3 21,21 3,21" fill="#f97316" stroke="currentColor" stroke-width="1.5"/></svg>`,
+ a:`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 19L19 5M19 5H10M19 5V14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ n:`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1</text></svg>`};
+let ft=null;
+function openFS(){const h=document.createElement("span");h.id="hold";sv.before(h);$("fsv").appendChild(sv);$("fsel").appendChild($("sel"));$("fs").hidden=false;document.body.style.overflow="hidden";ft=null;V=null;ftools();draw();hb();lockL();
+ try{const r=document.documentElement.requestFullscreen;if(r)r.call(document.documentElement).then(lockL).catch(()=>{})}catch(e){}}
+function closeFS(){const h=$("hold");if(!h)return;h.after(sv,$("sel"));h.remove();$("fs").hidden=true;document.body.style.overflow="";V=null;draw();try{screen.orientation.unlock()}catch(e){}
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function ftool(k){if(k=="n"){add("num","num");return}ft=ft==k?null:k;ftools()}
+function ftools(){
+ $("frail").innerHTML=[["p","Joueurs"],["m","Matériel"],["a","Flèches"],["n","Numéros"]].map(([k,n])=>`<button class="${ft==k?"on":""}" onclick="ftool('${k}')" aria-label="${n}" title="${n}">${IC[k]}</button>`).join("");
+ const T=$("tray");T.style.display=ft?"flex":"none";
+ T.innerHTML=ft=="p"?Object.entries(R).map(([k,v])=>`<button class="chip" style="background:${v[2]}" onclick="add('player','${k}')" title="${v[0]}" aria-label="${v[0]}">${v[1]}</button>`).join("")
+  :ft=="m"?Object.entries(M).map(([k,v])=>`<button onclick="add('mat','${k}')" title="${v}" aria-label="${v}"><svg viewBox="-26 -12 76 48" width="34" height="22">${matShape({t:k,x:12,y:12})}</svg></button>`).join("")
+  :ft=="a"?Object.entries(D).map(([k,v])=>`<button onclick="add('draw','${k}')" title="${v}" aria-label="${v}"><svg viewBox="0 0 24 24" width="20" height="20">${DI[k]}</svg></button>`).join("")
+  :ft=="n"?`<span class="mut">N° :</span>`+[1,2,3,4,5,6,7,8,9].map(v=>`<button onclick="setNum('${v}')">${v}</button>`).join("")+`<button onclick="setNum('')">Aucun</button><button onclick="autoNum()">Numéroter dans l’ordre</button>`:""}
+function setNum(v){const i=get(S.sel);if(!i||!(i.k=="player"||i.t=="fleche"||i.t=="ballonf"))return;snap("num"+i.id);if(i.k=="player")i.l=v||R[i.t][1];else i.n=v;ui()}
+function autoNum(){snap();S.items.filter(i=>i.t=="fleche"||i.t=="ballonf").forEach((i,k)=>i.n=String(k+1));ui()}
+$("fsb").onclick=openFS;$("sv").parentElement.addEventListener("click",e=>{if($("fs").hidden&&!e.target.closest("button"))prevImg(null)});$("fx").onclick=()=>{closeFS();ui()};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("fs").hidden){closeFS();ui()}});
+/* --- Historique, zoom, orientation --- */
+const U=[],Rd=[],ptrs=new Map();let V=null,pin=null,lk="",lt=0;
+const DI={fleche:'<path d="M3 20L21 4M21 4H12M21 4V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',ballonf:'<path d="M3 20L21 4M21 4H12M21 4V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3"/>',ligne:'<path d="M3 20L21 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',zone:'<rect x="3" y="6" width="18" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>'};
+const st=()=>({mode:S.mode,items:S.items,title:S.title,obj:S.obj,desc:S.desc,leg:S.leg||""});
+function hb(){["un","un2"].forEach(i=>$(i).disabled=!U.length);["re","re2"].forEach(i=>$(i).disabled=!Rd.length)}
+function pushU(s){U.push(s);if(U.length>60)U.shift();Rd.length=0;hb()}
+function snap(k){const t=Date.now();if(k&&k==lk&&t-lt<1200){lt=t;return}lk=k||"";lt=t;pushU(JSON.stringify(st()))}
+function put(s){const o=JSON.parse(s);Object.assign(S,o,{sel:null});nid=Math.max(nid,1+Math.max(0,...o.items.map(i=>i.id)));V=null;sync()}
+function undo(){if(!U.length)return;Rd.push(JSON.stringify(st()));put(U.pop())}
+function redo(){if(!Rd.length)return;U.push(JSON.stringify(st()));put(Rd.pop())}
+["un","un2"].forEach(i=>$(i).onclick=undo);["re","re2"].forEach(i=>$(i).onclick=redo);
+const vb=()=>V||{x:0,y:0,w:G().W},vh=v=>v.w*G().H/G().W;
+const ro=()=>!$("fs").hidden&&matchMedia("(orientation:portrait) and (pointer:coarse)").matches,loc=(a,b)=>ro()?[b,-a]:[a,b];
+function lay(v){const r=sv.getBoundingClientRect(),q=ro(),W=q?r.height:r.width,Hh=q?r.width:r.height,h=vh(v),k=Math.min(W/v.w,Hh/h);return{k,ox:(W-v.w*k)/2,oy:(Hh-h*k)/2}}
+function clampV(v){const g=G();v.w=Math.max(g.W/6,Math.min(g.W,v.w));const h=vh(v);v.x=Math.max(0,Math.min(g.W-v.w,v.x));v.y=Math.max(0,Math.min(g.H-h,v.y));return v.w>=g.W-.5?null:v}
+function zoomAt(cx,cy,f){const v=vb(),L=lay(v),p=pt({clientX:cx,clientY:cy}),lx=(p.x-v.x)*L.k+L.ox,ly=(p.y-v.y)*L.k+L.oy,n={w:Math.max(G().W/6,Math.min(G().W,v.w/f))},L2=lay(n);
+ n.x=p.x-(lx-L2.ox)/L2.k;n.y=p.y-(ly-L2.oy)/L2.k;V=clampV(n);draw()}
+function pinchMove(){const a=[...ptrs.values()];if(a.length<2)return;const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),m={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+ if(pin&&pin.d>0){const v=vb(),L=lay(v);const[dx,dy]=loc(m.x-pin.m.x,m.y-pin.m.y);v.x-=dx/L.k;v.y-=dy/L.k;V=clampV(v);draw();zoomAt(m.x,m.y,d/pin.d)}
+ pin={d,m}}
+function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pin=null;if(drag&&drag.s0&&JSON.stringify(st())!=drag.s0)pushU(drag.s0);drag=null;ui()}
+sv.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.2:1/1.2)},{passive:false});
+function zb(f){const r=sv.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,f)}
+function fit(){V=null;draw()}
+function lockL(){try{const o=screen.orientation;if(o&&o.lock)o.lock("landscape").catch(()=>{})}catch(e){}}
+let DL=null;
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d;if(!d){$("pdf").hidden=true}}).catch(()=>{$("pdf").hidden=true});
+else DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:"saved"}}};
+const cl=s=>String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+async function pdf(){
+ if(!DL){msg("Export PDF indisponible ici.");return}
+ const J=window.jspdf&&window.jspdf.jsPDF;if(!J){msg("Le module PDF n’a pas pu se charger.");return}
+ try{
+  const sel=S.sel;S.sel=null;let x=svgStr();const g=G();S.sel=sel;
+  const V={"var(--out)":"#d9e4ec","var(--court)":"#f2bd73","var(--ln)":"#ffffff","var(--net)":"#1c2a35","var(--ar)":"#12202b","var(--ac)":"#0b6b5c"};
+  Object.keys(V).forEach(k=>{x=x.split(k).join(V[k])});
+  const K=4,svgText=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.W} ${g.H}" width="${g.W*K}" height="${g.H*K}" font-family="Trebuchet MS,Verdana,sans-serif">${x}</svg>`;
+  const img=new Image();
+  await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgText)});
+  const cv=document.createElement("canvas");cv.width=g.W*K;cv.height=g.H*K;cv.getContext("2d").drawImage(img,0,0);
+  const png=cv.toDataURL("image/png");
+  const d=new J({unit:"mm",format:"a4",orientation:"portrait"}),m=15,iw=180,ih=iw*g.H/g.W;
+  d.setFont("helvetica","bold");d.setFontSize(20);
+  const t=d.splitTextToSize(cl(S.title||"Exercice sans titre"),iw);d.text(t,m,m+7);
+  let y=m+7+t.length*8+2;
+  d.addImage(png,"PNG",m,y,iw,ih);y+=ih+8;
+  const blk=(h,tx)=>{const L=d.splitTextToSize(cl(tx),iw);if(y+6+L.length*5>285){d.addPage();y=m}d.setFont("helvetica","bold");d.setFontSize(12);d.text(h,m,y);y+=6;d.setFont("helvetica","normal");d.setFontSize(11);d.text(L,m,y);y+=L.length*5+4};
+  const mm={};S.items.filter(i=>i.k=="mat").forEach(i=>mm[i.t]=(mm[i.t]||0)+1);
+  const pl=S.items.filter(i=>i.k=="player"&&i.t!="entraineur").length,co=S.items.some(i=>i.t=="entraineur");
+  blk("Objectif",S.obj||"-");
+  blk("Description",S.desc||"-");
+  blk("Nombre de joueurs",pl+(co?" (+ entraîneur)":""));
+  blk("Matériel nécessaire",Object.keys(mm).length?Object.entries(mm).map(([k,v])=>M[k]+" x"+v).join(", "):"Aucun");
+  const nm=(S.title||"exercice").replace(/[^\p{L}\p{N} _-]+/gu,"").trim().replace(/\s+/g,"-")||"exercice";
+  await DL.save({filename:nm+".pdf",data:d.output("blob")});
+  msg("PDF enregistré.");
+ }catch(e){msg(e&&e.code=="declined"?"Export annulé.":"Export PDF impossible.")}
+}
+/* --- Éléments, séances et PDF --- */
+const SS={id:0,name:"",ex:[],cur:-1};
+function nextNum(){const n=S.items.filter(i=>i.k=="num").map(i=>parseInt(i.l)).filter(Number.isFinite);return String((n.length?Math.max(...n):0)+1)}
+function rot(d){const i=get(S.sel);if(!i)return;snap("r"+i.id);i.r=((i.r||0)+d)%360;draw()}
+function siz(f){const i=get(S.sel);if(!i)return;snap("s"+i.id);i.s=Math.max(.4,Math.min(4,(i.s||1)*f));draw()}
+function dup(){const i=get(S.sel);if(!i)return;snap();const c=JSON.parse(JSON.stringify(i));c.id=nid++;if(two(c)){c.x1+=16;c.y1+=16;c.x2+=16;c.y2+=16}else{c.x+=16;c.y+=16}S.items.push(c);S.sel=c.id;ui()}
+const cur=()=>({mode:S.mode,items:JSON.parse(JSON.stringify(S.items)),title:S.title,obj:S.obj,desc:S.desc,leg:S.leg||"",adv:S.adv,link:false});
+function loadEx(e){Object.assign(S,{mode:e.mode,items:JSON.parse(JSON.stringify(e.items)),title:e.title,obj:e.obj,desc:e.desc,leg:e.leg||"",adv:e.adv,sel:null});nid=Math.max(nid,1+Math.max(0,...S.items.map(i=>i.id)));U.length=0;Rd.length=0;V=null;sync()}
+const blank=m=>({mode:m||"full",items:[],title:"",obj:"",desc:"",leg:"",link:false});
+function saveCur(){if(SS.cur>=0&&SS.ex[SS.cur]){const l=SS.ex[SS.cur].link;SS.ex[SS.cur]=Object.assign(cur(),{link:l})}}
+function closeEd(){const c=SS.cur;if(c<0)return -1;
+ if(!S.items.length&&!S.title&&!S.obj&&!S.desc){SS.ex.splice(c,1);if(SS.ex[0])SS.ex[0].link=false;SS.cur=-1;return c}
+ if(!S.title){S.title="Exercice "+(c+1);$("ti").value=S.title}
+ saveCur();SS.cur=-1;return -1}
+let view="home";SS.page=0;
+function scrollEd(){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}}
+function setTab(x){$("ed").dataset.t=x;[...$("edtabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t==x));draw()}
+$("edtabs").onclick=e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)};
+function descEx(i){openEd(i);regen()}
+function openEd(i){const r=closeEd();if(r>=0&&r<i)i--;if(!SS.ex[i])return;SS.cur=i;SS.page=i;view="ex";loadEx(SS.ex[i]);setTab("s");render();scrollEd()}
+function viewEx(i){const r=closeEd();if(r>=0&&r<i)i--;if(i<0||i>=SS.ex.length){render();return}SS.page=i;view="ex";render();scrollEd()}
+function addEx(){closeEd();const e=blank(SS.ex.length?S.mode:"full");SS.ex.push(e);SS.cur=SS.page=SS.ex.length-1;view="ex";loadEx(e);setTab("s");render();scrollEd()}
+function showEx(){if(SS.cur>=0){SS.page=SS.cur;view="ex";render();scrollEd()}}
+function lockEx(){if(!S.items.length){msg("Ajoutez des éléments avant de verrouiller.");return}
+ const c=SS.cur;closeEd();SS.page=c;render();msg("Exercice "+(c+1)+" verrouillé. « Modifier » le rouvre.")}
+function newSess(){SS.id=0;SS.name="";SS.ex=[];SS.cur=-1;SS.page=0;view="home";render();scrollEd()}
+function arm(id,fn){const b=$(id),t0=b.dataset.t||(b.dataset.t=b.textContent);
+ if(b.dataset.arm){clearTimeout(+b.dataset.arm);delete b.dataset.arm;b.textContent=t0;fn();return}
+ b.textContent="Confirmer ?";b.dataset.arm=setTimeout(()=>{delete b.dataset.arm;b.textContent=t0},3000)}
+function groupsOf(){const g=[];SS.ex.forEach((e,i)=>{if(i>0&&e.link&&g[g.length-1].length<4)g[g.length-1].push(i);else g.push([i])});return g}
+const GC=["#0b6b5c","#2563eb","#b45309","#7c3aed","#dc2626","#0e7490"];
+let delArm=-1;
+function exSvgUri(ex){const o={mode:S.mode,items:S.items,sel:S.sel};S.mode=ex.mode;S.items=ex.items;S.sel=null;let x,g;try{x=svgStr();g=G()}finally{S.mode=o.mode;S.items=o.items;S.sel=o.sel}
+ const V2={"var(--out)":"#d9e4ec","var(--court)":"#f2bd73","var(--ln)":"#ffffff","var(--net)":"#1c2a35","var(--ar)":"#12202b","var(--ac)":"#0b6b5c"};
+ Object.keys(V2).forEach(k=>{x=x.split(k).join(V2[k])});
+ return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}" font-family="Trebuchet MS,Verdana,sans-serif">${x}</svg>`)}
+function viewHtml(i){const e=SS.ex[i],s=stats(e);
+ return`<section class="card vp"><h2>${i+1}. ${esc(e.title||"Sans titre")}</h2><img class="vimg" onclick="prevImg(${i})" src="${exSvgUri(e)}" alt="Schéma de l’exercice ${i+1}"><div class="vtx"><p>${s.pl} joueur(s)${s.co?" + entraîneur":""}. Matériel : ${esc(s.mat)}.</p>${e.obj?`<p><b>Objectif.</b> ${esc(e.obj)}</p>`:""}${e.desc?`<p>${esc(e.desc)}</p>`:""}${e.leg?`<p style="white-space:pre-line">${esc(e.leg)}</p>`:""}</div><div class="row"><button class="pri" onclick="openEd(${i})">Modifier</button><button onclick="descEx(${i})">Ajouter description exercice</button>${String(e.desc||"").trim()||String(e.obj||"").trim()?`<button onclick="advice(${i})" aria-label="Avis de l’IA sur cet exercice">💡 Avis IA</button>`:""}<button onclick="pdfEx(${i})">PDF de cet exercice</button></div></section>`}
+function exSummary(e){const mm=e.mode=="half",rp=(x,y)=>mm?[9+(y-40)/24,9-(x-40)/24]:[(x-40)/24,(y-40)/24],f=v=>Math.round(v*10)/10,L=[];
+ e.items.slice(0,40).forEach(i=>{if(i.k=="player"){const[a,b]=rp(i.x,i.y);L.push("- "+(R[i.t]?R[i.t][0]:i.t)+(i.l?" ("+i.l+")":"")+" en ("+f(a)+" m, "+f(b)+" m)")}
+  else if(i.k=="mat"){const[a,b]=rp(i.x,i.y);L.push("- matériel "+(M[i.t]||i.t)+" en ("+f(a)+" m, "+f(b)+" m)")}
+  else if(i.k=="draw"&&i.t!="zone"){const[a,b]=rp(i.x1,i.y1),[c,d]=rp(i.x2,i.y2);L.push("- "+(D[i.t]||i.t)+(i.n?" n°"+i.n:"")+" de ("+f(a)+", "+f(b)+") vers ("+f(c)+", "+f(d)+")")}
+  else if(i.k=="draw"){L.push("- zone de travail")}});
+ return "Titre : "+(e.title||"(sans titre)")+"\nTerrain : "+(mm?"demi-terrain":"terrain complet (filet à x = 9 m, 18 m x 9 m)")+"\nObjectif : "+(e.obj||"(non précisé)")+"\nDescription : "+(e.desc||"(non précisée)")+(e.leg?"\nLégende : "+e.leg:"")+"\nÉléments du schéma :\n"+(L.join("\n")||"- (vide)")}
+function advice(i){const e=i==null?S:SS.ex[i];if(!e)return;const ov=$("ov");ov.hidden=false;let level=(e.adv&&e.adv.level)||CR.level||"Intermédiaire";
+ const close=()=>{ov.hidden=true;ov.onclick=null;ov.innerHTML=""};
+ const show=()=>{const a=e.adv;
+  ov.innerHTML=`<div class="dlg adv" role="dialog" aria-modal="true"><b>💡 Avis de l’IA sur l’exercice</b><p class="mut">${esc(e.title||"Exercice sans titre")} · avis indicatif et arbitraire, conservé avec l’exercice.</p>
+  <p class="mut">Niveau des participants</p><div class="chips">${LEVELS.map(c=>`<button data-l="${c}" class="${level==c?"on":""}" aria-pressed="${level==c}">${c}</button>`).join("")}</div>
+  ${a&&a.level==level?advHtml(a.d):`<p class="mut">Choisissez le niveau puis demandez l’avis.</p>`}
+  <div class="row"><button class="pri" data-a="go">${a&&a.level==level?"Refaire l’avis":"Demander l’avis"}</button><button data-a="no">Fermer</button></div></div>`};
+ const advHtml=d=>{const L=x=>Array.isArray(x)&&x.length?`<ul>${x.slice(0,4).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"";
+  const ad={oui:"Bien adapté à ce niveau",moyen:"Adapté avec quelques ajustements",non:"Peu adapté à ce niveau"}[d.adapte]||"";
+  return`<h3>Verdict</h3><p><b>${esc(ad)}</b>${d.resume?" — "+esc(d.resume):""}</p>${d.points_forts&&d.points_forts.length?`<h3>Points forts</h3>${L(d.points_forts)}`:""}${d.a_ameliorer&&d.a_ameliorer.length?`<h3>À améliorer</h3>${L(d.a_ameliorer)}`:""}${d.variante_plus_facile?`<h3>Variante plus facile</h3><p>${esc(d.variante_plus_facile)}</p>`:""}${d.variante_plus_difficile?`<h3>Variante plus difficile</h3><p>${esc(d.variante_plus_difficile)}</p>`:""}${d.conseil?`<h3>Conseil</h3><p>${esc(d.conseil)}</p>`:""}`};
+ show();
+ ov.onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.l){level=b.dataset.l;show();return}
+  if(b.dataset.a=="go"){ov.hidden=true;showLd("L’IA analyse l’exercice…");
+   try{const s=await getSample();
+    const p="Tu es un entraîneur expérimenté de volley-ball. Donne ton avis sur l’exercice ci-dessous pour un groupe de niveau "+level.toLowerCase()+" (débutant : gestes de base, ballons faciles, peu de pression ; intermédiaire : enchaînements et précision modérée ; expert : rythme élevé, précision et prise de décision). Sois concret, honnête et bref. Réponds uniquement par un objet JSON, sans texte autour : {\"adapte\":\"oui|moyen|non\",\"resume\":\"une phrase\",\"points_forts\":[\"...\"],\"a_ameliorer\":[\"...\"],\"variante_plus_facile\":\"...\",\"variante_plus_difficile\":\"...\",\"conseil\":\"un conseil concret pour ce niveau\"}. Au plus 3 éléments par liste, en français.\n\nExercice :\n"+exSummary(e);
+    const d=await s.json(p,{modelTier:"default"});if(!d||typeof d!="object")throw{code:"bad"};
+    e.adv={level,d};hideLd();ov.hidden=false;show()}
+   catch(err){hideLd();ov.hidden=false;show();const x=document.createElement("p");x.className="bad";x.textContent=errTxt(err);ov.querySelector(".dlg").insertBefore(x,ov.querySelector(".row"))}
+   return}
+  close()}}
+function prevImg(i){const e=i==null?cur():SS.ex[i];if(!e)return;const sh=$("sh");
+ sh.innerHTML=`<div class="shg pv"><div class="shh"><div class="row"><button class="pri" id="shx">Fermer</button></div></div><div><img class="vimg" src="${exSvgUri(e)}" alt="Aperçu du schéma" style="width:100%;border-radius:10px;border:1px solid var(--bd)"></div></div>`;
+ sh.hidden=false;sh.scrollTop=0;$("shx").onclick=()=>{sh.hidden=true;sh.innerHTML=""};sh.onclick=ev=>{if(ev.target.closest("img"))$("shx").click()}}
+function openSheet(i){const e=i==null?cur():SS.ex[i];if(!e)return;const s=stats(e),sh=$("sh");
+ sh.innerHTML=`<div class="shg"><div class="shh"><div class="row"><button id="shx">Fermer</button><button class="pri" id="shp">PDF de cet exercice</button></div><h1>${esc(e.title||"Exercice sans titre")}</h1></div><div><img class="vimg" src="${exSvgUri(e)}" alt="Schéma de l’exercice" style="width:100%;border-radius:10px;border:1px solid var(--bd)"></div><div class="sht">${e.obj?`<h2>Objectif</h2><p>${esc(e.obj)}</p>`:""}${e.desc?`<h2>Description</h2><p>${esc(e.desc)}</p>`:""}${e.leg?`<h2>Légende des numéros</h2><p style="white-space:pre-line">${esc(e.leg)}</p>`:""}<h2>Joueurs</h2><p>${s.pl}${s.co?" + entraîneur":""}</p><h2>Matériel</h2><p>${esc(s.mat)}</p></div></div>`;
+ sh.hidden=false;sh.scrollTop=0;$("shx").onclick=()=>{sh.hidden=true;sh.innerHTML=""};$("shp").onclick=()=>doPdf([e],"",e.title)}
+function autoAll(){document.querySelectorAll("#ed .fc textarea").forEach(a=>{if(!a.offsetParent)return;a.style.height="auto";a.style.height=(a.scrollHeight+2)+"px"})}
+setInterval(autoAll,400);document.addEventListener("input",autoAll);
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("sh").hidden){$("sh").hidden=true;$("sh").innerHTML=""}});
+function pdfEx(i){doPdf([SS.ex[i]],"",SS.ex[i].title)}
+function blockHtml(i,same){const e=SS.ex[i],s=stats(e);
+ const lk=i>0?`<button onclick="lnk(${i})">${same.has(i)?"Séparer du précédent":"Relier au précédent (même page)"}</button>`:"";
+ return`<div class="blk"><div class="bh"><b>${i+1}. ${esc(e.title||"Sans titre")}</b>${i==SS.cur?`<span class="badge">En modification</span>`:""}</div><div class="bb"><img class="bt" src="${exSvgUri(e)}" alt="Schéma de l’exercice ${i+1}"><div class="bi"><p>${s.pl} joueur(s)${s.co?" + entraîneur":""}</p><p class="mut">Matériel : ${esc(s.mat)}</p>${e.obj?`<p class="mut">${esc(e.obj.length>110?e.obj.slice(0,108)+"…":e.obj)}</p>`:""}</div></div><div class="row"><button onclick="viewEx(${i})">Ouvrir</button><button onclick="openEd(${i})">Modifier</button>${lk}<button onclick="mv(${i},-1)" aria-label="Monter"${i?"":" disabled"}>↑</button><button onclick="mv(${i},1)" aria-label="Descendre"${i<SS.ex.length-1?"":" disabled"}>↓</button><button class="bad" onclick="rmEx(${i})">${delArm==i?"Confirmer ?":"Supprimer"}</button></div></div>`}
+function renderOverview(){saveCur();$("sn").value=SS.name;
+ const G2=groupsOf(),same=new Set();G2.forEach(g=>g.slice(1).forEach(i=>same.add(i)));
+ $("ssl").innerHTML=G2.map((g,gi)=>`<div class="grp" style="--gc:${GC[gi%GC.length]}"><div class="gh">Page ${gi+1} du PDF${g.length>1?" ("+g.length+" exercices)":""}</div>${g.map(i=>blockHtml(i,same)).join("")}</div>`).join("")}
+function renderPage(){const b=$("pgbody");if(SS.page==SS.cur){b.innerHTML="";b.appendChild($("ed"))}else b.innerHTML=viewHtml(SS.page)}
+function render(){$("park").appendChild($("ed"));
+ if(!SS.ex.length){view="home";SS.cur=-1}
+ SS.page=Math.max(0,Math.min(SS.page,SS.ex.length-1));
+ $("home").hidden=view!="home";$("sess").hidden=view=="home";
+ $("bnr").hidden=!SS.ex.length;$("bnrt").textContent="Vous ajoutez à la séance en cours ("+SS.ex.length+" exercice"+(SS.ex.length>1?"s":"")+").";
+ if(view=="home")return;
+ const ex=view=="ex";
+ $("pgwrap").hidden=!ex;$("ovw").hidden=ex;$("pp").hidden=$("pnx").hidden=!ex;
+ $("pp").disabled=SS.page==0;$("pnx").disabled=SS.page>=SS.ex.length-1;
+ $("plab").textContent=ex?"Exercice "+(SS.page+1)+"/"+SS.ex.length:"Séance";
+ $("pov").textContent=ex?"Séance":"Exercice";
+ if(ex)renderPage();else renderOverview()}
+function renderSS(){render()}
+$("pp").onclick=()=>viewEx(SS.page-1);$("pnx").onclick=()=>viewEx(SS.page+1);
+$("pov").onclick=()=>{if(view=="ex"){saveCur();view="sess"}else view="ex";render();scrollEd()};
+$("padd").onclick=addMenu;
+const toAI=()=>{closeEd();view="home";render();scrollEd()};
+function addMenu(){const ov=$("ov");ov.hidden=false;
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><b>Ajouter un exercice à la séance</b><button class="pri" data-a="hand">À la main : terrain vide</button><button data-a="ai">Par IA : décrire ou photographier</button><button data-a="crit">Par critères : joueurs et compétences</button><button data-a="no">Annuler</button></div>`;
+ ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;ov.hidden=true;ov.onclick=null;ov.innerHTML="";if(b.dataset.a=="hand")addEx();else if(b.dataset.a=="ai")toAI();else if(b.dataset.a=="crit")critForm()}}
+$("addai").onclick=toAI;
+$("backses").onclick=()=>{view="ex";render();scrollEd()};
+function lnk(i){if(i<1)return;const G2=groupsOf(),same=G2.some(g=>g.indexOf(i)>0),e=SS.ex[i];
+ if(same)e.link=false;
+ else{const pg=G2.find(g=>g.includes(i-1)),mg=G2.find(g=>g[0]==i);if(pg.length+mg.length>4){msg("4 exercices maximum sur une même page.");return}e.link=true}
+ renderSS()}
+function mv(i,d){const j=i+d;if(j<0||j>=SS.ex.length)return;[SS.ex[i],SS.ex[j]]=[SS.ex[j],SS.ex[i]];if(SS.cur==i)SS.cur=j;else if(SS.cur==j)SS.cur=i;SS.ex[0].link=false;renderSS()}
+function rmEx(i){if(delArm!=i){delArm=i;renderSS();setTimeout(()=>{if(delArm==i){delArm=-1;renderSS()}},3000);return}
+ delArm=-1;SS.ex.splice(i,1);if(SS.cur==i)SS.cur=-1;else if(SS.cur>i)SS.cur--;if(SS.ex[0])SS.ex[0].link=false;renderSS()}
+function lget(){try{return JSON.parse(localStorage.getItem("vbs")||"[]")}catch(e){return[]}}
+function saveSS(){saveCur();const L0=SS.ex.filter(e=>e.items.length);if(!L0.length){msg("Rien à enregistrer.");return}
+ SS.name=$("sn").value.trim()||"Séance sans nom";if(!SS.id)SS.id=Date.now();
+ const L=lget().filter(s=>s.id!=SS.id);L.unshift({id:SS.id,name:SS.name,ex:L0});
+ try{localStorage.setItem("vbs",JSON.stringify(L));msg("Séance enregistrée.");renderLib()}catch(e){msg("Enregistrement impossible sur ce navigateur.")}}
+function renderLib(){const L=lget();$("libsec").hidden=!L.length;$("lib").innerHTML=L.length?`<b>Séances enregistrées</b>`+L.map(s=>`<div class="exr"><button class="exo" onclick="openSS(${s.id})">${esc(s.name)} (${s.ex.length})</button><button onclick="delSS(${s.id})" aria-label="Supprimer">✕</button></div>`).join(""):""}
+function openSS(id){const s=lget().find(x=>x.id==id);if(!s)return;closeEd();SS.id=s.id;SS.name=s.name;SS.ex=s.ex;SS.ex.forEach(e=>{e.leg=e.leg||""});if(SS.ex[0])SS.ex[0].link=false;SS.cur=-1;SS.page=0;view="ex";if(!SS.ex.length)addEx();else render();scrollEd();msg("Séance ouverte.")}
+function delSS(id){try{localStorage.setItem("vbs",JSON.stringify(lget().filter(s=>s.id!=id)))}catch(e){}if(SS.id==id)SS.id=0;renderLib()}
+function stats(ex){const m={};ex.items.filter(i=>i.k=="mat").forEach(i=>m[i.t]=(m[i.t]||0)+1);return{pl:ex.items.filter(i=>i.k=="player"&&i.t!="entraineur").length,co:ex.items.some(i=>i.t=="entraineur"),mat:Object.entries(m).map(([k,v])=>M[k]+" x"+v).join(", ")||"Aucun"}}
+async function exImg(ex){const o={mode:S.mode,items:S.items,sel:S.sel};S.mode=ex.mode;S.items=ex.items;S.sel=null;let x,g;try{x=svgStr();g=G()}finally{S.mode=o.mode;S.items=o.items;S.sel=o.sel}
+ const V2={"var(--out)":"#d9e4ec","var(--court)":"#f2bd73","var(--ln)":"#ffffff","var(--net)":"#1c2a35","var(--ar)":"#12202b","var(--ac)":"#0b6b5c"};
+ Object.keys(V2).forEach(k=>{x=x.split(k).join(V2[k])});
+ const K=4,t=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.W} ${g.H}" width="${g.W*K}" height="${g.H*K}" font-family="Trebuchet MS,Verdana,sans-serif">${x}</svg>`;
+ const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t)});
+ const cv=document.createElement("canvas");cv.width=g.W*K;cv.height=g.H*K;cv.getContext("2d").drawImage(img,0,0);return{png:cv.toDataURL("image/png"),r:g.H/g.W}}
+function pgSolo(d,ex,im){const m=15,iw=180,ih=Math.min(iw*im.r,170),iw2=ih/im.r;
+ d.setFont("helvetica","bold");d.setFontSize(20);const t=d.splitTextToSize(cl(ex.title||"Exercice sans titre"),iw);d.text(t,m,m+7);
+ let y=m+7+t.length*8+2;d.addImage(im.png,"PNG",m+(iw-iw2)/2,y,iw2,ih);y+=ih+8;
+ const blk=(h,tx)=>{const L=d.splitTextToSize(cl(tx),iw);if(y+6+L.length*5>285){d.addPage();y=m}d.setFont("helvetica","bold");d.setFontSize(12);d.text(h,m,y);y+=6;d.setFont("helvetica","normal");d.setFontSize(11);d.text(L,m,y);y+=L.length*5+4};
+ const s=stats(ex);blk("Objectif",ex.obj||"-");blk("Description",ex.desc||"-");if(ex.leg)blk("Légende des numéros",ex.leg);blk("Nombre de joueurs",s.pl+(s.co?" (+ entraîneur)":""));blk("Matériel nécessaire",s.mat)}
+function pgBlock(d,ex,im,y0,h){const m=15,wi=Math.min(95,(h-12)/im.r),hi=wi*im.r,x2=m+wi+6,w2=195-x2,mx=y0+h;
+ d.setFont("helvetica","bold");d.setFontSize(13);d.text(cl(ex.title||"Exercice sans titre").slice(0,70),m,y0+5);
+ d.addImage(im.png,"PNG",m,y0+9,wi,hi);
+ let y=y0+10;const s=stats(ex);
+ const tb=(hd,tx)=>{if(y>mx-4)return;d.setFont("helvetica","bold");d.setFontSize(9);d.text(hd,x2,y);y+=4;d.setFont("helvetica","normal");d.setFontSize(8.5);const L=d.splitTextToSize(cl(tx),w2).slice(0,Math.max(0,Math.floor((mx-y)/3.6)));d.text(L,x2,y);y+=L.length*3.6+2.5};
+ tb("Objectif",ex.obj||"-");tb("Description",ex.desc||"-");tb("Joueurs et matériel",s.pl+" joueur(s)"+(s.co?" + entraîneur":"")+" - "+s.mat);if(ex.leg)tb("Légende des numéros",ex.leg);
+ d.setDrawColor(200);d.line(m,mx+1.5,195,mx+1.5)}
+async function makePdf(J,list,name){const d=new J({unit:"mm",format:"a4"}),groups=[];
+ list.forEach((ex,i)=>{if(i>0&&ex.link&&groups[groups.length-1].length<4)groups[groups.length-1].push(ex);else groups.push([ex])});
+ for(let gi=0;gi<groups.length;gi++){if(gi>0)d.addPage();const g=groups[gi],ims=[];for(const ex of g)ims.push(await exImg(ex));
+  if(g.length==1)pgSolo(d,g[0],ims[0]);else{const bh=(297-30)/g.length;g.forEach((ex,k)=>pgBlock(d,ex,ims[k],15+k*bh,bh-4))}}
+ if(name){const n=d.getNumberOfPages();for(let p=1;p<=n;p++){d.setPage(p);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(120);d.text(cl(name)+"  -  page "+p+"/"+n,15,291)}}
+ return d}
+async function doPdf(list,name,nm){showLd("Création du PDF…");try{return await doPdf0(list,name,nm)}finally{hideLd()}}
+async function doPdf0(list,name,nm){
+ if(!DL){msg("Export PDF indisponible ici.");return}
+ const J=window.jspdf&&window.jspdf.jsPDF;if(!J){msg("Le module PDF n’a pas pu se charger.");return}
+ try{msg("Création du PDF…");const d=await makePdf(J,list,name);
+  const f=(nm||"exercice").replace(/[^\p{L}\p{N} _-]+/gu,"").trim().replace(/\s+/g,"-")||"exercice";
+  await DL.save({filename:f+".pdf",data:d.output("blob")});msg("PDF enregistré.")}
+ catch(e){msg(e&&e.code=="declined"?"Export annulé.":"Export PDF impossible.")}}
+function pdfOne(){doPdf([cur()],"",S.title)}
+function pdfS(){saveCur();const L=SS.ex.filter(e=>e.items.length);if(!L.length){msg("Ajoutez au moins un exercice à la séance.");return}
+ const nm=$("sn").value.trim();doPdf(L.map((e,i)=>Object.assign({},e,{link:i?e.link:false})),nm||"Séance",nm||"seance")}
+$("advb").onclick=()=>advice(null);$("sv1").onclick=saveSS;$("op").onclick=()=>arm("op",newSess);$("addex").onclick=addEx;$("manual").onclick=addEx;$("lock").onclick=lockEx;$("pdf").onclick=pdfOne;$("pdfs").onclick=pdfS;
+$("sn").oninput=e=>SS.name=e.target.value;
+renderSS();renderLib();
+sync();
+</script>
+</body>
+</html>
