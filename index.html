@@ -625,14 +625,14 @@ function geminiSample(){return{limits:async()=>({images:{maxCount:8}}),
 async function getSample(){if(AIS.p=="gemini")return geminiSample();const s=window.claude&&await claude.use("sample");if(!s)throw{code:"unavailable"};return s}
 function aiForm(){const ov=$("ov");ov.hidden=false;
  ov.innerHTML=`<div class="dlg cf" role="dialog" aria-modal="true"><b>Choisir l’IA</b><div class="cfb">
- <div class="chips">${window.claude?`<button data-p="claude" class="${AIS.p=="claude"?"on":""}">Claude</button>`:""}<button data-p="gemini" class="${AIS.p=="gemini"?"on":""}">Gemini (gratuit)</button></div>
+ <div class="chips"><button data-p="claude" class="${AIS.p=="claude"?"on":""}">Claude${window.claude?"":" (app Claude)"}</button><button data-p="gemini" class="${AIS.p=="gemini"?"on":""}">Gemini (gratuit)</button></div>
  ${AIS.p=="gemini"?`<p class="mut">Clé gratuite : aistudio.google.com/apikey (compte Google). Elle reste enregistrée seulement sur cet appareil.</p>
  <label>Clé Gemini<input class="w" id="gk" type="password" autocomplete="off" value="${esc(AIS.k)}"></label>
- <label>Modèle<input class="w" id="gm" value="${esc(AIS.m)}" placeholder="gemini-flash-latest"></label>`:`<p class="mut">Claude : utilise l’IA de Claude, sans clé.</p>`}
+ <label>Modèle<input class="w" id="gm" value="${esc(AIS.m)}" placeholder="gemini-flash-latest"></label>`:`<p class="mut">Claude : utilise l’IA de Claude, sans clé (uniquement dans l’application Claude).</p>`}
  </div><div class="row"><button class="pri" data-a="ok">Enregistrer</button><button data-a="no">Fermer</button></div></div>`;
  ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   const sv=()=>{const k=$("gk"),m=$("gm");if(k)AIS.k=k.value.trim();if(m)AIS.m=m.value.trim()||"gemini-flash-latest"};
-  if(b.dataset.p){sv();AIS.p=b.dataset.p;aiSave();aiForm();return}
+  if(b.dataset.p){sv();if(b.dataset.p=="claude"&&!window.claude){msg("Claude ne fonctionne que dans l’application Claude, pas sur cette page.");return}AIS.p=b.dataset.p;aiSave();aiForm();return}
   if(b.dataset.a=="ok")sv();aiSave();ov.hidden=true;ov.onclick=null;ov.innerHTML=""}}
 async function imgOpts(s){let L=null;try{L=await s.limits()}catch(e){}
  if(L&&!L.images)throw{code:"images_unavailable"};
