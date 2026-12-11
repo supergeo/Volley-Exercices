@@ -550,6 +550,7 @@ header{gap:6px}
 .pobody{display:flex;flex-direction:column;gap:6px;flex:1 1 0;min-height:0}
 .poz{fill:#e0a95c;stroke:#fff;stroke-width:2;cursor:pointer}.poz:active{fill:#f0c27a}.pozt{fill:#ffffff99;font-size:34px;font-weight:700;text-anchor:middle;pointer-events:none}
 </style>
+<script>window.__E=[];window.addEventListener("error",function(e){__E.push((e.message||"erreur")+(e.lineno?" (ligne "+e.lineno+")":""))});window.addEventListener("load",function(){setTimeout(function(){if(window.__ok)return;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7f1d1d;color:#fff;padding:12px;border-radius:10px;font:14px/1.4 sans-serif";d.textContent="L’application n’a pas démarré. "+(__E.length?"Erreur : "+__E.slice(0,2).join(" | "):"Aucune erreur affichée : videz le cache du navigateur puis rechargez la page.");document.body.appendChild(d)},2500)})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
@@ -1670,7 +1671,7 @@ async function sgAI(){showLd("L’IA regarde la disposition…");try{const s=awa
 function sgShow(){if(!SG)return;const i=get(SG.l[SG.i]);if(!i){sgEnd();return}S.sel=i.id;draw();panel()}
 function sgPanel(){const p=$("sel");if(S.sel!=null&&S.sel!==SG.l[SG.i]&&SG.l.includes(S.sel)){SG.i=SG.l.indexOf(S.sel);SG.q=null}const i=get(SG.l[SG.i]);if(!i){return}if(SG.q!=null){sgQ();return}const T=i.k=="player"?R:M,r=sgRules(i),ai=SG.ai[i.id],o=[];if(i.t!="joueur"&&i.t!="materiel")o.push(i.t);if(ai&&T[ai]&&!o.includes(ai))o.push(ai);r.forEach(t=>{if(!o.includes(t))o.push(t)});
  const nm=t=>i.k=="player"?R[t][0]:M[t];
- p.innerHTML=`<span class="mut"><b>${esc(i.k=="player"?i.l:"M")}</b> ${SG.i+1}/${SG.l.length} : c’est un…</span>`+o.slice(0,3).map((t,k)=>`<button class="${k?"":"pri"}" onclick="sgPick('${t}')">${esc(nm(t))}${k==0&&ai==t&&i.t==(i.k=="player"?"joueur":"materiel")?" ✨":""}${t==i.t?" ✓":""}</button>`).join("")+`<select onchange="if(this.value)sgPick(this.value)" aria-label="Autre type"><option value="">Autre…</option>${Object.keys(T).filter(t=>t!="joueur"&&t!="support"&&t!="materiel").map(t=>`<option value="${t}">${esc(T[t][0]||T[t])}</option>`).join("")}</select>${SG.i>0?`<button onclick="sgPrev()" aria-label="Précédent">◀</button>`:""}<button onclick="sgSkip()">Passer</button><button class="bad" onclick="sgEnd(1)">Arrêter</button>`}
+ p.innerHTML=`<span class="mut"><b>${esc(i.k=="player"?i.l:"M")}</b> ${SG.i+1}/${SG.l.length} : c’est un…</span>`+o.slice(0,3).map((t,k)=>`<button class="${k?"":"pri"}" onclick="sgPick('${t}')">${esc(nm(t))}${k==0&&ai==t&&i.t==(i.k=="player"?"joueur":"materiel")?" ✨":""}${t==i.t?" ✓":""}</button>`).join("")+`<select onchange="if(this.value)sgPick(this.value)" aria-label="Autre type"><option value="">Autre…</option>${Object.keys(T).filter(t=>t!="joueur"&&t!="support"&&t!="materiel").map(t=>`<option value="${t}">${esc(typeof T[t]=="string"?T[t]:T[t][0])}</option>`).join("")}</select>${SG.i>0?`<button onclick="sgPrev()" aria-label="Précédent">◀</button>`:""}<button onclick="sgSkip()">Passer</button><button class="bad" onclick="sgEnd(1)">Arrêter</button>`}
 function sgPick(v){const i=get(SG.l[SG.i]);if(!i)return;snap();i.t=v;if(i.k=="player"){i.l=R[v][1];renumT("player",v);renumT("player","joueur")}else renumT("mat",v);waitAsk(i);if(i.k=="player"&&TKB[v]){i.tc=[];i.qs=TKB[v].map(q=>[q[0],q[1].slice()]);SG.q=0;sgShow();return}SG.i++;sgShow()}
 function sgQ(){const i=get(SG.l[SG.i]),qs=i.qs||TKB[i.t],q=qs[SG.q];$("sel").innerHTML=`<span class="mut"><b>${esc(i.l)}</b> ${esc(R[i.t][0])} — ${esc(q[0])}</span>`+q[1].map(o=>`<button onclick="sgAns(${JSON.stringify(o).replace(/"/g,"&quot;")})">${esc(o)}</button>`).join("")+`<button onclick="sgAns('')">Passer</button>`}
 function sgAns(o){const i=get(SG.l[SG.i]),qs=i.qs||TKB[i.t];if(o)i.tc.push(qs[SG.q][0].replace(/ \?$/,"")+" : "+o);sgDyn(i,qs,o);SG.q++;if(SG.q>=qs.length){SG.q=null;SG.i++}sgShow()}
@@ -2382,6 +2383,7 @@ function rulesDlg(){const ov=$("ov");ov.hidden=false;ov.className="mnv";ov.oncli
  ov.innerHTML=`<div class="dlg mn eyew" role="dialog" aria-modal="true"><b>Règles en place</b>`+RULES.map(([t,a])=>`<div style="flex:none"><b style="display:block;margin:6px 0 2px">${esc(t)}</b><ul style="margin:0;padding-left:20px;display:grid;gap:4px">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")+`<button onclick="$('ov').hidden=true;$('ov').innerHTML=''">${DOORS} Fermer</button></div>`}
 function menuAdd(k,t){$("ov").hidden=true;add(k,t)}
 setInterval(autoSave,2500);addEventListener("visibilitychange",()=>{if(document.hidden)autoSave()});addEventListener("pagehide",autoSave);
+window.__ok=1;
 </script>
 </body>
 </html>
