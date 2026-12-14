@@ -1060,12 +1060,19 @@ async function getSample(){let s;if(AIS.p=="gemini")s=geminiSample();else if(AIS
 function aiForm(){const ov=$("ov");ov.hidden=false;
  ov.innerHTML=`<div class="dlg cf" role="dialog" aria-modal="true"><b>Choisir l’IA</b><div class="cfb">
  <div class="chips"><button data-p="free" class="${AIS.p=="free"?"on":""}">Intégrée (gratuite)</button><button data-p="claude" class="${AIS.p=="claude"?"on":""}">Claude${window.claude?"":" (app Claude)"}</button><button data-p="gemini" class="${AIS.p=="gemini"?"on":""}">Gemini (gratuit)</button></div>
- ${AIS.p=="gemini"?`<p class="mut">Clé gratuite : aistudio.google.com/apikey (compte Google). Elle reste enregistrée seulement sur cet appareil.</p>
+ ${AIS.p=="gemini"?`<div style="background:rgba(61,191,168,.12);border-radius:12px;padding:10px;font-size:16px;line-height:1.4"><b>Activer l’IA gratuite en 4 étapes</b><ol style="margin:6px 0 0;padding-left:22px"><li>Touchez « Ouvrir la page Google » ci-dessous et connectez-vous avec votre compte Google.</li><li>Touchez « Create API key » (Créer une clé API), puis choisissez un projet ou créez-en un.</li><li>Touchez l’icône de copie à côté de la clé.</li><li>Revenez ici et touchez « Coller ma clé ».</li></ol></div>
+ <a class="btn" id="gopen" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;color:inherit;padding:13px;border-radius:12px;border:1px solid var(--bd);font-size:17px">🔑 Ouvrir la page Google</a>
+ <button type="button" id="gpaste" class="pri" style="min-height:50px;font-size:17px">📋 Coller ma clé</button>
  <label>Clé Gemini<input class="w" id="gk" type="password" autocomplete="off" value="${esc(AIS.k)}"></label>
- <label>Modèle<input class="w" id="gm" value="${esc(AIS.m)}" placeholder="gemini-flash-latest"></label>`:AIS.p=="free"?`<p class="mut">IA intégrée : aucune clé ni compte. Gratuite, mais peut être lente ou limitée (une demande toutes les quelques secondes). Si elle ne répond plus, choisissez Gemini avec une clé gratuite.</p>`:`<p class="mut">Claude : utilise l’IA de Claude, sans clé (uniquement dans l’application Claude).</p>`}
+ <button type="button" id="gtest" style="min-height:46px;font-size:16px">✔ Tester la clé</button><div id="gst" class="mut" style="min-height:22px;font-size:16px" role="status"></div><p class="mut">Gratuit, sans carte bancaire. La clé reste enregistrée seulement sur cet appareil.</p>
+ <label>Modèle<input class="w" id="gm" value="${esc(AIS.m)}" placeholder="gemini-flash-latest"></label>`:AIS.p=="free"?`<p class="mut">IA intégrée : aucune clé ni compte. Gratuite, mais peut être lente ou limitée (une demande toutes les quelques secondes). Si elle ne répond plus, choisissez Gemini : un guide vous aide à obtenir la clé gratuite en 2 minutes.</p>`:`<p class="mut">Claude : utilise l’IA de Claude, sans clé (uniquement dans l’application Claude).</p>`}
  </div><div class="row"><button class="pri" data-a="ok">Enregistrer</button><button data-a="no">Fermer</button></div></div>`;
  ov.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   const sv=()=>{const k=$("gk"),m=$("gm");if(k)AIS.k=k.value.trim();if(m)AIS.m=m.value.trim()||"gemini-flash-latest"};
+  const st=(t,ok)=>{const g=$("gst");if(g){g.textContent=t;g.style.color=ok==null?"":ok?"#16a34a":"#ef4444"}};
+  const tk=async k=>{if(!k){st("Collez d’abord votre clé.",false);return false}st("Vérification…");try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1",{headers:{"x-goog-api-key":k}});if(r.ok){st("✔ Clé valide : l’IA gratuite est activée.",true);return true}st(r.status==400||r.status==401||r.status==403?"Clé refusée. Vérifiez qu’elle est complète (elle commence souvent par AIza).":"Google ne répond pas (erreur "+r.status+"). Réessayez.",false)}catch(x){st("Impossible de joindre Google (réseau).",false)}return false};
+  if(b.id=="gpaste"){navigator.clipboard.readText().then(t=>{t=(t||"").trim();if(!t){st("Le presse-papiers est vide : copiez d’abord la clé sur la page Google.",false);return}$("gk").value=t;tk(t).then(ok=>{if(ok){AIS.k=t;aiSave()}})}).catch(()=>st("Collage refusé : touchez le champ « Clé Gemini », collez la clé à la main, puis « Tester la clé ».",false));return}
+  if(b.id=="gtest"){const k=$("gk").value.trim();AIS.k=k;aiSave();tk(k);return}
   if(b.dataset.p){sv();if(b.dataset.p=="claude"&&!window.claude){ov.querySelector(".cfb").insertAdjacentHTML("beforeend",'<div class="row" style="flex:none"><p class="mut" style="flex:1 1 100%;margin:6px 0">L’IA de Claude ne fonctionne que dans l’application Claude. Ouvrez cette même application dedans (compte Claude requis), puis choisissez Claude.</p><a class="btn pri" id="ocl" href="https://claude.ai/artifact/F7VpbFLUnnhTBsrstfnNUd" target="_blank" rel="noopener" style="flex:1 1 100%;text-align:center;text-decoration:none;padding:12px;border-radius:12px;background:var(--pri,#3dbfa8);color:#04201a;font-weight:700">Utiliser Claude (ouvrir dans l’app)</a></div>');return}AIS.p=b.dataset.p;aiSave();aiForm();return}
   if(b.dataset.a=="ok")sv();aiSave();ov.hidden=true;ov.onclick=null;ov.innerHTML=""}}
 async function imgOpts(s){let L=null;try{L=await s.limits()}catch(e){}
@@ -1335,9 +1342,9 @@ function aiMsg(t){$("aimsg").textContent=t}
 $("hses").onclick=()=>{const l=$("libsec");l.hidden=!l.hidden;if(!l.hidden)l.scrollIntoView({block:"nearest"})}
 function errTxt(e){const c=e&&e.code;
  if(c=="gem_busy")return"Gemini est surchargé en ce moment (erreur temporaire de Google). Réessayez dans une minute.";
- if(c=="free_denied")return"L’IA intégrée n’est plus accessible sans clé. Choisissez Gemini (clé gratuite) dans le bouton « IA ».";
+ if(c=="free_denied")return"L’IA intégrée n’est plus accessible sans clé. Touchez le bouton « IA », choisissez « Gemini (gratuit) » : un guide en 4 étapes vous aide à obtenir la clé gratuite.";
  if(c=="free_err")return"L’IA intégrée ne répond pas"+(e.detail?" ("+String(e.detail).slice(0,60)+")":"")+". Réessayez ou choisissez Gemini dans le bouton « IA ».";
- if(c=="no_key")return"Gemini : entrez d’abord votre clé gratuite (bouton « IA »).";
+ if(c=="no_key")return"Gemini : il faut d’abord activer la clé gratuite (bouton « IA », puis « Gemini (gratuit) » : guide en 4 étapes).";
  if(c=="bad_key")return"Clé Gemini refusée. Vérifiez-la dans le bouton « IA ».";
  if(c=="network")return AIS.p=="free"?"L’IA intégrée est injoignable (réseau ou service arrêté). Réessayez ou choisissez Gemini dans le bouton « IA ».":"Gemini est injoignable depuis cette page (réseau ou blocage). Repassez sur Claude.";
  if(c=="gem_err")return"Gemini a refusé la demande"+(e.detail?" : "+String(e.detail).slice(0,120):"")+".";
