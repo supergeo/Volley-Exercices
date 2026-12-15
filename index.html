@@ -1024,13 +1024,13 @@ const VKB=`CONNAISSANCES VOLLEY-BALL (à utiliser pour toute création d’exerc
 function freeSample(){return{limits:async()=>({images:{maxCount:4}}),
  json:async(p,o)=>{let lvl=0;const shrink=q=>{if(lvl>=1)q=q.split(TKTR).join("").split(ROLEK).join("").split(TKT).join("").split(VKB).join("");if(lvl>=2)q=q.split(FICHRULE).join("").split(VOLVOC).join("").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n");if(lvl>=3&&q.length>9000)q=q.slice(0,3000)+"\n…\n"+q.slice(-6000);return q};
   const imgs=[];for(const bl of ((o&&o.images)||[]).slice(0,4))imgs.push({type:"image_url",image_url:{url:"data:"+(bl.type||"image/jpeg")+";base64,"+await b64(bl)}});
-  const call=async()=>{const parts=[{type:"text",text:shrink(p)+"\n\nRéponds uniquement avec un objet JSON valide, sans texte autour."},...imgs];try{return await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:parts.length>1?parts:parts[0].text}],response_format:{type:"json_object"},seed:Math.floor(Math.random()*1e6)})})}catch(e){throw{code:"network"}}};
+  const call=async()=>{const parts=[{type:"text",text:shrink(p)+"\n\nRéponds uniquement avec un objet JSON valide, sans texte autour."},...imgs];try{return await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({model:"openai",messages:[{role:"user",content:parts.length>1?parts:parts[0].text}],seed:Math.floor(Math.random()*1e6)},lvl>=2?{}:{response_format:{type:"json_object"}}))})}catch(e){throw{code:"network"}}};
   const fb=async c=>{if(AIS.k)return geminiSample().json(p,o);throw c};
   let r;try{r=await call()}catch(c){return fb(c)}
   for(let n=0;n<2&&r.status==429;n++){await new Promise(z=>setTimeout(z,9000*(n+1)));try{r=await call()}catch(c){return fb(c)}}
   if(r.status==429)return fb({code:"rate_limited"});
-  while(r.status==413&&lvl<3){lvl++;try{r=await call()}catch(c){return fb(c)}}
-  if(!r.ok)return fb({code:r.status==401||r.status==402||r.status==403?"free_denied":"free_err",detail:"HTTP "+r.status});
+  while((r.status==413||r.status==400)&&lvl<3){lvl++;try{r=await call()}catch(c){return fb(c)}}
+  if(!r.ok){let dt="";try{dt=(await r.text()).replace(/\s+/g," ").slice(0,90)}catch(e){}return fb({code:r.status==401||r.status==402||r.status==403?"free_denied":"free_err",detail:"HTTP "+r.status+(dt?" : "+dt:"")})}
   let j;try{j=await r.json()}catch(e){return fb({code:"invalid_json"})}
   const tx=((((j.choices||[])[0]||{}).message||{}).content)||"";
   try{return JSON.parse(String(tx).replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,""))}catch(e){return fb({code:"invalid_json"})}}}}
